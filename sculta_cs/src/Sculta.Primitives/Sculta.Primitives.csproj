@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Sculta.Primitives</RootNamespace>
+    <AssemblyName>Sculta.Primitives</AssemblyName>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- CA1716: selector variants And/Or/Not intentionally mirror the AST vocabulary.
+         CA1819: diagnostic DTOs expose fixed-shape arrays as the stable JSON contract. -->
+    <NoWarn>$(NoWarn);CS1591;CA1716;CA1819</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Sculta.Kernel" />
+    <InternalsVisibleTo Include="Sculta.Primitives.Tests" />
+    <InternalsVisibleTo Include="Sculta.Application.Tests" />
+  </ItemGroup>
+</Project>

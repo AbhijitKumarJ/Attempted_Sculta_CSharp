@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>sculta-cad</AssemblyName>
+    <RootNamespace>Sculta.Cad</RootNamespace>
+    <Version>0.1.0</Version>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <PublishAot>true</PublishAot>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <OptimizationPreference>Size</OptimizationPreference>
+    <StripSymbols>true</StripSymbols>
+    <!--
+      CA1819: CAD probe/fit/STEP DTOs expose fixed-shape 3-element numeric
+      arrays as the stable JSON contract mirroring sculta-cad v0.1.0.
+    -->
+    <NoWarn>$(NoWarn);CA1819</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Sculta.Primitives\Sculta.Primitives.csproj" />
+    <ProjectReference Include="..\Sculta.Kernel\Sculta.Kernel.csproj" />
+    <ProjectReference Include="..\Sculta.IO\Sculta.IO.csproj" />
+    <ProjectReference Include="..\Sculta.Application\Sculta.Application.csproj" />
+    <ProjectReference Include="..\Sculta.Language\Sculta.Language.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Sculta.Cad.Tests" />
+  </ItemGroup>
+</Project>

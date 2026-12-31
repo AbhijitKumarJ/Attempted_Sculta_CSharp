@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <IsAotCompatible>false</IsAotCompatible>
+    <EnableAotAnalyzer>false</EnableAotAnalyzer>
+    <ServerGarbageCollection>true</ServerGarbageCollection>
+    <TieredCompilation>true</TieredCompilation>
+    <TieredPGO>true</TieredPGO>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BenchmarkDotNet" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Sculta.Primitives\Sculta.Primitives.csproj" />
+    <ProjectReference Include="..\..\src\Sculta.Kernel\Sculta.Kernel.csproj" />
+    <ProjectReference Include="..\..\src\Sculta.IO\Sculta.IO.csproj" />
+    <ProjectReference Include="..\..\src\Sculta.Application\Sculta.Application.csproj" />
+    <ProjectReference Include="..\..\src\Sculta.Language\Sculta.Language.csproj" />
+  </ItemGroup>
+</Project>

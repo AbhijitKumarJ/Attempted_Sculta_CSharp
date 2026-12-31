@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Sculta.Language</AssemblyName>
+    <RootNamespace>Sculta.Language</RootNamespace>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <IsAotCompatible>true</IsAotCompatible>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Sculta.Primitives\Sculta.Primitives.csproj" />
+    <ProjectReference Include="..\Sculta.Kernel\Sculta.Kernel.csproj" />
+    <ProjectReference Include="..\Sculta.IO\Sculta.IO.csproj" />
+    <ProjectReference Include="..\Sculta.Application\Sculta.Application.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\grammar\sculta_pipe.gbnf" LogicalName="Sculta.Language.sculta_pipe.gbnf" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Sculta.Language.Tests" />
+  </ItemGroup>
+</Project>
+

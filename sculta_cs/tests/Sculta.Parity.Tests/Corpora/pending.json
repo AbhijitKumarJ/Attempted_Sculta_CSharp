@@ -1,0 +1,185 @@
+{
+  "note": "Upstream 0.4.7 scripts staged for later work packages; excluded from the M0/M1 golden gate.",
+  "cases": [
+    {
+      "id": "bracket_agent",
+      "script": "pending/csg/bracket_agent.sculta",
+      "reason": "requires M3 expression maths (%); WP-07",
+      "phase": "M3"
+    },
+    {
+      "id": "chain40_holes",
+      "script": "pending/csg/chain40_holes.sculta",
+      "reason": "requires M2 localized CSG to pass strict watertightness; WP-03",
+      "phase": "M2"
+    },
+    {
+      "id": "flange72_batch",
+      "script": "pending/csg/flange72_batch.sculta",
+      "reason": "requires M2 localized CSG to pass strict watertightness; WP-03",
+      "phase": "M2"
+    },
+    {
+      "id": "mill_slots_bores",
+      "script": "pending/csg/mill_slots_bores.sculta",
+      "reason": "requires M2 localized CSG to pass strict watertightness; WP-03",
+      "phase": "M2"
+    },
+    {
+      "id": "plate100_batch",
+      "script": "pending/csg/plate100_batch.sculta",
+      "reason": "requires M3 expression maths (%); WP-07",
+      "phase": "M3"
+    },
+    {
+      "id": "plate20_batch",
+      "script": "pending/csg/plate20_batch.sculta",
+      "reason": "requires M3 expression maths (%); WP-07",
+      "phase": "M3"
+    },
+    {
+      "id": "seq24_bosses_union",
+      "script": "pending/csg/seq24_bosses_union.sculta",
+      "reason": "requires M2 localized CSG to pass strict watertightness; WP-03",
+      "phase": "M2"
+    },
+    {
+      "id": "seq30_holes",
+      "script": "pending/csg/seq30_holes.sculta",
+      "reason": "requires M2 localized CSG to pass strict watertightness; WP-03",
+      "phase": "M2"
+    },
+    {
+      "id": "box_meters",
+      "script": "pending/fixtures/box_meters.sculta",
+      "reason": "print DFM fixture (some intentionally invalid); used by addon parity",
+      "phase": "M6"
+    },
+    {
+      "id": "box_mm",
+      "script": "pending/fixtures/box_mm.sculta",
+      "reason": "print DFM fixture (some intentionally invalid); used by addon parity",
+      "phase": "M6"
+    },
+    {
+      "id": "bridge_vs_cantilever",
+      "script": "pending/fixtures/bridge_vs_cantilever.sculta",
+      "reason": "print DFM fixture (some intentionally invalid); used by addon parity",
+      "phase": "M6"
+    },
+    {
+      "id": "floating_island",
+      "script": "pending/fixtures/floating_island.sculta",
+      "reason": "print DFM fixture (some intentionally invalid); used by addon parity",
+      "phase": "M6"
+    },
+    {
+      "id": "functional_bracket",
+      "script": "pending/fixtures/functional_bracket.sculta",
+      "reason": "print DFM fixture (some intentionally invalid); used by addon parity",
+      "phase": "M6"
+    },
+    {
+      "id": "h2d_dual_span",
+      "script": "pending/fixtures/h2d_dual_span.sculta",
+      "reason": "print DFM fixture (some intentionally invalid); used by addon parity",
+      "phase": "M6"
+    },
+    {
+      "id": "high_poly",
+      "script": "pending/fixtures/high_poly.sculta",
+      "reason": "print DFM fixture (some intentionally invalid); used by addon parity",
+      "phase": "M6"
+    },
+    {
+      "id": "hollow_closed",
+      "script": "pending/fixtures/hollow_closed.sculta",
+      "reason": "print DFM fixture (some intentionally invalid); used by addon parity",
+      "phase": "M6"
+    },
+    {
+      "id": "hollow_drained",
+      "script": "pending/fixtures/hollow_drained.sculta",
+      "reason": "print DFM fixture (some intentionally invalid); used by addon parity",
+      "phase": "M6"
+    },
+    {
+      "id": "invalid_syntax",
+      "script": "pending/fixtures/invalid_syntax.sculta",
+      "reason": "print DFM fixture (some intentionally invalid); used by addon parity",
+      "phase": "M6"
+    },
+    {
+      "id": "multi_color_ams",
+      "script": "pending/fixtures/multi_color_ams.sculta",
+      "reason": "print DFM fixture (some intentionally invalid); used by addon parity",
+      "phase": "M6"
+    },
+    {
+      "id": "multi_color_enclosure",
+      "script": "pending/fixtures/multi_color_enclosure.sculta",
+      "reason": "print DFM fixture (some intentionally invalid); used by addon parity",
+      "phase": "M6"
+    },
+    {
+      "id": "multi_part_clear",
+      "script": "pending/fixtures/multi_part_clear.sculta",
+      "reason": "print DFM fixture (some intentionally invalid); used by addon parity",
+      "phase": "M6"
+    },
+    {
+      "id": "multi_part_collision",
+      "script": "pending/fixtures/multi_part_collision.sculta",
+      "reason": "print DFM fixture (some intentionally invalid); used by addon parity",
+      "phase": "M6"
+    },
+    {
+      "id": "overhang_cone",
+      "script": "pending/fixtures/overhang_cone.sculta",
+      "reason": "print DFM fixture (some intentionally invalid); used by addon parity",
+      "phase": "M6"
+    },
+    {
+      "id": "oversized_part",
+      "script": "pending/fixtures/oversized_part.sculta",
+      "reason": "print DFM fixture (some intentionally invalid); used by addon parity",
+      "phase": "M6"
+    },
+    {
+      "id": "p1s_cutter_zone",
+      "script": "pending/fixtures/p1s_cutter_zone.sculta",
+      "reason": "print DFM fixture (some intentionally invalid); used by addon parity",
+      "phase": "M6"
+    },
+    {
+      "id": "sls_batch",
+      "script": "pending/fixtures/sls_batch.sculta",
+      "reason": "print DFM fixture (some intentionally invalid); used by addon parity",
+      "phase": "M6"
+    },
+    {
+      "id": "tall_unstable",
+      "script": "pending/fixtures/tall_unstable.sculta",
+      "reason": "print DFM fixture (some intentionally invalid); used by addon parity",
+      "phase": "M6"
+    },
+    {
+      "id": "thin_wall",
+      "script": "pending/fixtures/thin_wall.sculta",
+      "reason": "print DFM fixture (some intentionally invalid); used by addon parity",
+      "phase": "M6"
+    },
+    {
+      "id": "unsupported_ceiling",
+      "script": "pending/fixtures/unsupported_ceiling.sculta",
+      "reason": "print DFM fixture (some intentionally invalid); used by addon parity",
+      "phase": "M6"
+    },
+    {
+      "id": "upside_down_t",
+      "script": "pending/fixtures/upside_down_t.sculta",
+      "reason": "print DFM fixture (some intentionally invalid); used by addon parity",
+      "phase": "M6"
+    }
+  ]
+}

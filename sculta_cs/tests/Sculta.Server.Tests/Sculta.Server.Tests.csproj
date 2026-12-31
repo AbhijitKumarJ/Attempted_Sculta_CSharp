@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsTestProject>true</IsTestProject>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Sculta.Primitives\Sculta.Primitives.csproj" />
+    <ProjectReference Include="..\..\src\Sculta.Application\Sculta.Application.csproj" />
+    <ProjectReference Include="..\..\src\Sculta.Language\Sculta.Language.csproj" />
+    <ProjectReference Include="..\..\src\Sculta.Server\Sculta.Server.csproj" />
+  </ItemGroup>
+</Project>

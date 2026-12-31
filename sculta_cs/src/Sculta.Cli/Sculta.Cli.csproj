@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>sculta</AssemblyName>
+    <RootNamespace>Sculta.Cli</RootNamespace>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <PublishAot>true</PublishAot>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <OptimizationPreference>Size</OptimizationPreference>
+    <StripSymbols>true</StripSymbols>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Sculta.Primitives\Sculta.Primitives.csproj" />
+    <ProjectReference Include="..\Sculta.Application\Sculta.Application.csproj" />
+    <ProjectReference Include="..\Sculta.Language\Sculta.Language.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Sculta.Cli.Tests" />
+  </ItemGroup>
+</Project>

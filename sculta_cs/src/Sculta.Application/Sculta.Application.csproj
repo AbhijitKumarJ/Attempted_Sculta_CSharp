@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Sculta.Application</AssemblyName>
+    <RootNamespace>Sculta.Application</RootNamespace>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Sculta.Primitives\Sculta.Primitives.csproj" />
+    <ProjectReference Include="..\Sculta.Kernel\Sculta.Kernel.csproj" />
+    <ProjectReference Include="..\Sculta.IO\Sculta.IO.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Sculta.Application.Tests" />
+  </ItemGroup>
+</Project>

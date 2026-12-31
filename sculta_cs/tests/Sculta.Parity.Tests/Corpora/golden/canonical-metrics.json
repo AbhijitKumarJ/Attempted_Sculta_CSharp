@@ -1,0 +1,421 @@
+{
+  "generatedBy": "C# Sculta.Net M2b baseline (exact CDT arrangement split \u002B SplitTouchingSolids \u002B batched boolean pipe ops)",
+  "version": "0.6.0-P1",
+  "note": "elapsed_ms intentionally excluded; hashes are first 16 hex chars of SHA-256",
+  "cases": [
+    {
+      "id": "bevel_housing",
+      "script": "supported/bevel_housing.sculta",
+      "target": "housing",
+      "ok": true,
+      "metrics": {
+        "verts": 105,
+        "edges": 309,
+        "faces": 206,
+        "tris": 206,
+        "watertight": true,
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "genus": 0,
+        "consistent_winding": true,
+        "degenerate_faces": 0,
+        "nan_verts": 0,
+        "components": 1,
+        "signed_volume": 1.6974526485636618,
+        "volume": 1.6974526485636618,
+        "surface_area": 11.826963444390428,
+        "bbox_min": [
+          -1.2,
+          -0.8999999999999998,
+          -0.6000000000000001
+        ],
+        "bbox_max": [
+          1.2,
+          0.8999999999999998,
+          -0.2
+        ],
+        "size": [
+          2.4,
+          1.7999999999999996,
+          0.4000000000000001
+        ]
+      },
+      "hashes": {
+        "glb": "A8D3047787C3286E",
+        "step": "506F39A436CC24B9",
+        "3mf": "B79A188ED0548B9E",
+        "stl": "2B5B1CA879914A05",
+        "png": "A148EAEB0DCCFD49",
+        "svg": "E46DF985F35B7B3D"
+      }
+    },
+    {
+      "id": "flange_batch_5h",
+      "script": "supported/flange_batch_5h.sculta",
+      "target": "flange",
+      "ok": true,
+      "metrics": {
+        "verts": 665,
+        "edges": 2019,
+        "faces": 1346,
+        "tris": 1346,
+        "watertight": true,
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "genus": 5,
+        "consistent_winding": true,
+        "degenerate_faces": 0,
+        "nan_verts": 0,
+        "components": 1,
+        "signed_volume": 2.647340125509395,
+        "volume": 2.647340125509395,
+        "surface_area": 21.496690539256118,
+        "bbox_min": [
+          -2,
+          -1,
+          -0.20000000000000007
+        ],
+        "bbox_max": [
+          2,
+          1,
+          0.20000000000000007
+        ],
+        "size": [
+          4,
+          2,
+          0.40000000000000013
+        ]
+      },
+      "hashes": {
+        "glb": "09BDF0A12DEA302A",
+        "step": "C6681F61278EA2A7",
+        "3mf": "D207F6F0D151A314",
+        "stl": "4D94A9A117AC8D2C",
+        "png": "E0B5A1A43E671298",
+        "svg": "8DF395232DAF7AE6"
+      }
+    },
+    {
+      "id": "flange_plate",
+      "script": "supported/flange_plate.sculta",
+      "target": "flange",
+      "ok": true,
+      "metrics": {
+        "verts": 672,
+        "edges": 2040,
+        "faces": 1360,
+        "tris": 1360,
+        "watertight": true,
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "genus": 5,
+        "consistent_winding": true,
+        "degenerate_faces": 0,
+        "nan_verts": 0,
+        "components": 1,
+        "signed_volume": 2.6473401255093902,
+        "volume": 2.6473401255093902,
+        "surface_area": 21.49669053925614,
+        "bbox_min": [
+          -2,
+          -1,
+          -0.20000000000000007
+        ],
+        "bbox_max": [
+          2,
+          1,
+          0.20000000000000007
+        ],
+        "size": [
+          4,
+          2,
+          0.40000000000000013
+        ]
+      },
+      "hashes": {
+        "glb": "3DB22F571AB68E14",
+        "step": "452701E5692C518D",
+        "3mf": "B20EBB9411410DE9",
+        "stl": "9F559A0628C0E4D0",
+        "png": "2B7A91BDDF0C9B43",
+        "svg": "740229F84BE361F8"
+      }
+    },
+    {
+      "id": "gate_flange_bore",
+      "script": "supported/gate_flange_bore.sculta",
+      "target": "flange",
+      "ok": true,
+      "metrics": {
+        "verts": 108,
+        "edges": 324,
+        "faces": 216,
+        "tris": 216,
+        "watertight": true,
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "genus": 1,
+        "consistent_winding": true,
+        "degenerate_faces": 0,
+        "nan_verts": 0,
+        "components": 1,
+        "signed_volume": 2.8894171458769797,
+        "volume": 2.8894171458769797,
+        "surface_area": 20.500137174697336,
+        "bbox_min": [
+          -2,
+          -1,
+          -0.2
+        ],
+        "bbox_max": [
+          2,
+          1,
+          0.2
+        ],
+        "size": [
+          4,
+          2,
+          0.4
+        ]
+      },
+      "hashes": {
+        "glb": "46BD38EC1B79A1AC",
+        "step": "84741086AD5078C1",
+        "3mf": "8026A8B1E6163B75",
+        "stl": "1741F5C632556E12",
+        "png": "DB24141588BB73AA",
+        "svg": "60CEC98AC0597797"
+      }
+    },
+    {
+      "id": "pipe_tee",
+      "script": "supported/pipe_tee.sculta",
+      "target": "tee",
+      "ok": true,
+      "metrics": {
+        "verts": 584,
+        "edges": 1758,
+        "faces": 1172,
+        "tris": 1172,
+        "watertight": true,
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "genus": 2,
+        "consistent_winding": true,
+        "degenerate_faces": 0,
+        "nan_verts": 0,
+        "components": 1,
+        "signed_volume": 2.115310510118374,
+        "volume": 2.115310510118374,
+        "surface_area": 26.07018617583482,
+        "bbox_min": [
+          -0.6000000000000001,
+          -0.6,
+          -1.5
+        ],
+        "bbox_max": [
+          1.8000000000000003,
+          0.6,
+          1.5
+        ],
+        "size": [
+          2.4000000000000004,
+          1.2,
+          3
+        ]
+      },
+      "hashes": {
+        "glb": "1A82C48C9F871F8C",
+        "step": "9287FABAA5382A8B",
+        "3mf": "E07637098064D52F",
+        "stl": "BD009FBBAB37102F",
+        "png": "01B431F8F2370B53",
+        "svg": "35F2C59D6E77D8B5"
+      }
+    },
+    {
+      "id": "revolve_vase",
+      "script": "supported/revolve_vase.sculta",
+      "target": "vase",
+      "ok": true,
+      "metrics": {
+        "verts": 258,
+        "edges": 544,
+        "faces": 288,
+        "tris": 512,
+        "watertight": true,
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "genus": 0,
+        "consistent_winding": true,
+        "degenerate_faces": 0,
+        "nan_verts": 0,
+        "components": 1,
+        "signed_volume": 1.0004481428599241,
+        "volume": 1.0004481428599241,
+        "surface_area": 17.78992146059517,
+        "bbox_min": [
+          -0.85,
+          -0.85,
+          0
+        ],
+        "bbox_max": [
+          0.85,
+          0.85,
+          2
+        ],
+        "size": [
+          1.7,
+          1.7,
+          2
+        ]
+      },
+      "hashes": {
+        "glb": "C0968CD50194A55D",
+        "step": "32B2B1E6244E02DC",
+        "3mf": "FD05670DC8A5CF5F",
+        "stl": "46A55660F75E8F75",
+        "png": "F493FFD29A82C8CD",
+        "svg": "FD49DA031695500B"
+      }
+    },
+    {
+      "id": "sphere_cut",
+      "script": "supported/sphere_cut.sculta",
+      "target": "hub",
+      "ok": true,
+      "metrics": {
+        "verts": 894,
+        "edges": 2694,
+        "faces": 1796,
+        "tris": 1796,
+        "watertight": true,
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "genus": 3,
+        "consistent_winding": true,
+        "degenerate_faces": 0,
+        "nan_verts": 0,
+        "components": 1,
+        "signed_volume": 2.7672192503064896,
+        "volume": 2.7672192503064896,
+        "surface_area": 17.074186536788833,
+        "bbox_min": [
+          -1,
+          -0.9465245654009198,
+          -0.912825301014364
+        ],
+        "bbox_max": [
+          1,
+          0.9465245654009197,
+          0.912825301014364
+        ],
+        "size": [
+          2,
+          1.8930491308018396,
+          1.825650602028728
+        ]
+      },
+      "hashes": {
+        "glb": "6E42E96F61D873C5",
+        "step": "9BF90EB0F5739E54",
+        "3mf": "EEB7138F50F9D2DA",
+        "stl": "42452A4E9607C4DA",
+        "png": "CC9362696B9ACFC7",
+        "svg": "4AE96FC94334DB6F"
+      }
+    },
+    {
+      "id": "subdiv_mug",
+      "script": "supported/subdiv_mug.sculta",
+      "target": "mug",
+      "ok": true,
+      "metrics": {
+        "verts": 2354,
+        "edges": 4704,
+        "faces": 2352,
+        "tris": 4704,
+        "watertight": true,
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "genus": 0,
+        "consistent_winding": true,
+        "degenerate_faces": 0,
+        "nan_verts": 0,
+        "components": 1,
+        "signed_volume": 0.5168421376809021,
+        "volume": 0.5168421376809021,
+        "surface_area": 14.89091919867946,
+        "bbox_min": [
+          -0.7342289661975054,
+          -0.7348448690668151,
+          -0.7953863898500578
+        ],
+        "bbox_max": [
+          0.7376675694487277,
+          0.7347465671703789,
+          0.79697656840514
+        ],
+        "size": [
+          1.4718965356462332,
+          1.469591436237194,
+          1.592362958255198
+        ]
+      },
+      "hashes": {
+        "glb": "DDEF43897F9B58E2",
+        "step": "5E7ABB7DD34463B4",
+        "3mf": "B3CDFE0990F51B39",
+        "stl": "0FF7D2D0AB0412DA",
+        "png": "C4F81619FB4DAB55",
+        "svg": "33D636EF4AD552D2"
+      }
+    },
+    {
+      "id": "voxel_remesh_bracket",
+      "script": "supported/voxel_remesh_bracket.sculta",
+      "target": "bracket",
+      "ok": true,
+      "metrics": {
+        "verts": 796,
+        "edges": 1592,
+        "faces": 796,
+        "tris": 1592,
+        "watertight": true,
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "genus": 1,
+        "consistent_winding": true,
+        "degenerate_faces": 0,
+        "nan_verts": 0,
+        "components": 1,
+        "signed_volume": 1.079163079131151,
+        "volume": 1.079163079131151,
+        "surface_area": 8.526023970059516,
+        "bbox_min": [
+          -0.9921401762342215,
+          -0.5532272414834732,
+          -0.16345624324689037
+        ],
+        "bbox_max": [
+          0.9923384091059053,
+          0.5532272414834732,
+          1.1632272414834735
+        ],
+        "size": [
+          1.9844785853401268,
+          1.1064544829669465,
+          1.326683484730364
+        ]
+      },
+      "hashes": {
+        "glb": "94D34EE1527A68A8",
+        "step": "E83D74F94C8F65C2",
+        "3mf": "358BAFD7F11AB122",
+        "stl": "505462F0106751A8",
+        "png": "20AC68B675D6D05B",
+        "svg": "CE5D071D67B9A4F0"
+      }
+    }
+  ]
+}

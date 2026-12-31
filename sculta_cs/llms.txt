@@ -1,0 +1,38 @@
+# Sculta.Net
+
+> C# 14 / .NET 10 NativeAOT port of Sculta 0.6.0 (MIT) — deterministic, double-precision polyhedral solid modeling kernel with Sculta-Pipe/Compact evaluators, universal 20-format converter, CLI (`convert`/`ledger`/`doctor`), 4-tool MCP (with prompts/resources), HTTP server, opt-in browser WASM, `sculta-print`, `sculta-cad`, `sculta-sheet`, and `sculta-fem`.
+
+## Repository Map
+
+- [SKILL.md](SKILL.md): Agent skill guide for Sculta.Net CLI, MCP, `sculta-print`, and `sculta-cad`
+- [README.md](README.md): Project overview, build/test/publish commands, and migration status
+- [AGENTS.md](AGENTS.md): Contributor/agent rules, hard invariants, and current implementation notes
+- [grammar/sculta_pipe.gbnf](grammar/sculta_pipe.gbnf): Embedded GBNF grammar (0.6.0) for constrained decoding
+- [src/Sculta.Primitives](src/Sculta.Primitives): Layer 1 — dependency-free immutable `PolyMesh`, `Vec3`, `Aabb`, `Transform3D`, `LengthUnit`, `AnalyticSurface`, selectors, certificates, diagnostics
+- [src/Sculta.Kernel](src/Sculta.Kernel): Layer 2A — primitives, selectors, half-edge invariants, `MeshFeatureExtractor`, spatial BVH, exact CDT CSG (`ConstrainedDelaunay`, `ExactTriangleSplitter`, `SplitTouchingSolids`), ops, curves, deform, remesh, UV/QEM, software PNG/RGBA renderer, SVG blueprint drafter
+- [src/Sculta.IO](src/Sculta.IO): Layer 2B — GLB (`COLOR_0`/`TANGENT`/pivot/decal anchors), faceted `StepExporter`, analytic B-Rep `AnalyticStepExporter`, 3MF, STL, OBJ exporters & hardened importers
+- [src/Sculta.Application](src/Sculta.Application): Layer 3 — transactional `ModelingScene`, CoW `SceneSnapshot`, `ExecutionPolicy`, `FsRootsPolicy`, delta-first `ObservationFormatter`
+- [src/Sculta.Language](src/Sculta.Language): Layer 4 — `ScriptEvaluator`, `SpecCatalog`, Sculta-Pipe & Compact evaluators, expression maths, macros, comprehensions
+- [src/Sculta.Cli](src/Sculta.Cli): Layer 5 — `sculta` CLI (`eval`, `inspect`, `lint`, `render`, `draw`, `spec`, `help <cmd>`, `version`; exit codes 0-3)
+- [src/Sculta.Mcp](src/Sculta.Mcp): Layer 5 — `sculta-mcp` stdio JSON-RPC 2.0 server (4 tools: `eval`, `inspect`, `tx`, `export`; `--root`/`SCULTA_MCP_ROOT`)
+- [src/Sculta.Server](src/Sculta.Server): Layer 5 — ASP.NET Core 10 NativeAOT HTTP microservice (`/health`, `/spec`, `/v1/eval`, `/v1/process`; HTTP 413/422/431/503; `X-Sculta-*` headers)
+- [src/Sculta.Wasm](src/Sculta.Wasm): Layer 5 — opt-in `net10.0-browser` `[JSExport]` runtime and `wwwroot/sculta-wasm.mjs` bridge
+- [src/Sculta.Addons.Print](src/Sculta.Addons.Print): Layer 5 opt-in — `sculta-print` DFM (9 checks, 18 printers, 9 materials, 6 heat-set inserts), auto-orientation, heatmap PNG, Deflate multi-color `.3mf`, `--detail summary|compact|full`, `--include-faces`, 4-tool `--mcp [--root DIR]`
+- [src/Sculta.Cad](src/Sculta.Cad): Layer 5 opt-in — `sculta-cad` v0.1.0 STEP AP203/214/242 inspector & analytic importer, rational NURBS/Coons patches, 6-check CNC DFM, ISO 286-1/2 fits & M2..M12 hardware, parametric slider schemas, spatial probe & Named Spots, 6-tool `--mcp [--root DIR]`
+- [src/Sculta.Sheet](src/Sculta.Sheet): Layer 5 opt-in — `sculta-sheet` v0.6.0 DIN 6935 bend math & layered R12 DXF flat-pattern unfold
+- [src/Sculta.Fem](src/Sculta.Fem): Layer 5 opt-in — `sculta-fem` v0.6.0 H8 voxel linear-elastic static FEM stress & deflection solver (Jacobi-PCG)
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): Layer dependency rules and public surface boundaries
+- [docs/DECISIONS.md](docs/DECISIONS.md): Architecture decision records (ADR-001 through ADR-031)
+- [docs/ROADMAP.md](docs/ROADMAP.md): Phase status and Sculta migration checklist
+- [tests/Sculta.Parity.Tests](tests/Sculta.Parity.Tests): Golden corpus, determinism checks, optional Rust differential
+
+## Quick Commands
+
+```bash
+dotnet restore Sculta.slnx
+dotnet build Sculta.slnx -c Release
+dotnet test --solution Sculta.slnx -c Release
+dotnet run -c Release --project benchmarks/Sculta.Benchmarks -- --parity --gate-ms 50
+```
+
+License: MIT. Verification is local only (no CI/CD dependency).

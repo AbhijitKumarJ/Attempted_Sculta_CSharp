@@ -1,0 +1,45 @@
+<Project>
+  <Import Sdk="Microsoft.NET.Sdk" Project="Sdk.props" Condition="'$(ScultaEnableWasm)' != 'true'" />
+  <Import Sdk="Microsoft.NET.Sdk.WebAssembly" Project="Sdk.props" Condition="'$(ScultaEnableWasm)' == 'true'" />
+
+  <PropertyGroup>
+    <AssemblyName>Sculta.Wasm</AssemblyName>
+    <RootNamespace>Sculta.Wasm</RootNamespace>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <IsAotCompatible>true</IsAotCompatible>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <!-- Opt-in browser-wasm AOT AppBundle publish mode: dotnet publish src/Sculta.Wasm/Sculta.Wasm.csproj -p:ScultaEnableWasm=true -c Release -->
+  <PropertyGroup Condition="'$(ScultaEnableWasm)' == 'true'">
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-browser</TargetFramework>
+    <RuntimeIdentifier>browser-wasm</RuntimeIdentifier>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <WasmMainJSPath>wwwroot/sculta-wasm.mjs</WasmMainJSPath>
+    <DefineConstants>$(DefineConstants);SCULTA_BROWSER_WASM</DefineConstants>
+    <RunAOTCompilation>true</RunAOTCompilation>
+    <WasmStripILAfterAOT>true</WasmStripILAfterAOT>
+    <WasmEnableHotReload>false</WasmEnableHotReload>
+    <WasmBuildNative>true</WasmBuildNative>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Sculta.Primitives\Sculta.Primitives.csproj" />
+    <ProjectReference Include="..\Sculta.Application\Sculta.Application.csproj" />
+    <ProjectReference Include="..\Sculta.Language\Sculta.Language.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(ScultaEnableWasm)' != 'true'">
+    <None Include="wwwroot\sculta-wasm.mjs" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="wwwroot\sculta-wasm.d.ts" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Sculta.Wasm.Tests" />
+  </ItemGroup>
+
+  <Import Sdk="Microsoft.NET.Sdk" Project="Sdk.targets" Condition="'$(ScultaEnableWasm)' != 'true'" />
+  <Import Sdk="Microsoft.NET.Sdk.WebAssembly" Project="Sdk.targets" Condition="'$(ScultaEnableWasm)' == 'true'" />
+</Project>
+

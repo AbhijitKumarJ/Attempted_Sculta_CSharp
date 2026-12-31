@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sculta.Wasm — Browser CAD Studio</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <div>
+        <h1>Sculta.Wasm</h1>
+        <p class="subtitle">Vanilla HTML / JS &middot; .NET 10 browser-wasm AOT</p>
+      </div>
+    </div>
+    <div class="status-group">
+      <span id="runtime-status" class="badge loading" role="status" aria-live="polite">Loading AOT WASM…</span>
+      <span id="metrics-pill" class="pill" aria-live="polite">—</span>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="panel editor-panel" aria-label="Script editor">
+      <div class="panel-header">
+        <div class="control-row">
+          <label for="preset-select">Preset</label>
+          <select id="preset-select">
+            <option value="flange">Flanged Plate &amp; Boss</option>
+            <option value="table">Dining Table (from Apply/one)</option>
+            <option value="chair">Dining Chair (from Apply/two)</option>
+          </select>
+        </div>
+        <div class="control-row">
+          <label for="dialect-select">Dialect</label>
+          <select id="dialect-select">
+            <option value="pipe" selected>Sculta-Pipe</option>
+            <option value="compact">Compact</option>
+          </select>
+          <label for="unit-select">Unit</label>
+          <select id="unit-select">
+            <option value="mm" selected>mm</option>
+            <option value="cm">cm</option>
+            <option value="m">m</option>
+            <option value="in">in</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="code-editor" class="sr-only">Sculta script source</label>
+      <textarea
+        id="code-editor"
+        spellcheck="false"
+        autocapitalize="off"
+        autocomplete="off"
+        placeholder="Enter Sculta-Pipe code..."
+      ></textarea>
+
+      <div class="panel-footer">
+        <div class="btn-group">
+          <button id="run-btn" type="button" class="btn primary" disabled>Run &amp; Render</button>
+          <span class="hint">Ctrl+Enter</span>
+        </div>
+        <div class="btn-group" role="group" aria-label="Snapshot transactions">
+          <button id="tx-checkpoint" type="button" class="btn subtle" disabled>Checkpoint</button>
+          <button id="tx-rollback" type="button" class="btn subtle" disabled>Rollback</button>
+          <button id="tx-undo" type="button" class="btn subtle" disabled>Undo</button>
+          <button id="tx-reset" type="button" class="btn subtle" disabled>Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel viewer-panel" aria-label="Preview and exports">
+      <div class="panel-header">
+        <div class="tabs" role="tablist" aria-label="Output views">
+          <button id="tab-render" type="button" role="tab" aria-selected="true" aria-controls="panel-render" class="tab active">Render (PNG)</button>
+          <button id="tab-svg" type="button" role="tab" aria-selected="false" aria-controls="panel-svg" class="tab">Blueprint (SVG)</button>
+          <button id="tab-log" type="button" role="tab" aria-selected="false" aria-controls="panel-log" class="tab">Output &amp; Lint</button>
+        </div>
+
+        <div class="control-row">
+          <label for="view-select">View</label>
+          <select id="view-select">
+            <option value="iso" selected>iso</option>
+            <option value="quad">quad</option>
+            <option value="front">front</option>
+            <option value="back">back</option>
+            <option value="right">right</option>
+            <option value="left">left</option>
+            <option value="top">top</option>
+          </select>
+          <label for="size-select">Size</label>
+          <select id="size-select">
+            <option value="256">256 px</option>
+            <option value="512" selected>512 px</option>
+            <option value="768">768 px</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div id="panel-render" role="tabpanel" aria-labelledby="tab-render" class="stage-pane active">
+          <img id="preview-img" alt="Rendered 3D CAD preview generated in WebAssembly" hidden />
+          <p id="render-empty" class="empty-state">Waiting for WASM runtime…</p>
+        </div>
+
+        <div id="panel-svg" role="tabpanel" aria-labelledby="tab-svg" class="stage-pane" hidden>
+          <img id="blueprint-img" alt="Third-angle SVG blueprint generated in WebAssembly" hidden />
+          <p id="svg-empty" class="empty-state">Run the script to generate a blueprint SVG.</p>
+        </div>
+
+        <div id="panel-log" role="tabpanel" aria-labelledby="tab-log" class="stage-pane log-pane" hidden>
+          <pre id="output-log" class="mono-out" aria-live="polite"></pre>
+        </div>
+      </div>
+
+      <div class="panel-footer export-bar">
+        <span class="export-label">Export from WASM:</span>
+        <div class="btn-group" role="group" aria-label="Download formats">
+          <button type="button" class="btn subtle export-btn" data-format="glb" disabled>GLB</button>
+          <button type="button" class="btn subtle export-btn" data-format="step" disabled>STEP</button>
+          <button type="button" class="btn subtle export-btn" data-format="3mf" disabled>3MF</button>
+          <button type="button" class="btn subtle export-btn" data-format="stl" disabled>STL</button>
+          <button type="button" class="btn subtle export-btn" data-format="obj" disabled>OBJ</button>
+          <button type="button" class="btn subtle export-btn" data-format="png" disabled>PNG</button>
+          <button type="button" class="btn subtle export-btn" data-format="svg" disabled>SVG</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

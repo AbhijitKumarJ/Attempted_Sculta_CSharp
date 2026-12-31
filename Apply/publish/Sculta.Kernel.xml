@@ -1,0 +1,899 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Sculta.Kernel</name>
+    </assembly>
+    <members>
+        <member name="T:Sculta.Kernel.Boolean.BoolOp">
+            <summary>Boolean operation applied between a target solid and a tool solid.</summary>
+        </member>
+        <member name="T:Sculta.Kernel.Boolean.CsgBooleanEngine">
+            <summary>
+            Tolerance-guided, BVH-localized CSG pipeline with deterministic
+            perturbation retry and batch tool chunking.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Boolean.IBooleanEngine">
+            <summary>Deterministic polygon-level constructive solid geometry.</summary>
+        </member>
+        <member name="M:Sculta.Kernel.Boolean.IBooleanEngine.ApplyBatch(Sculta.Primitives.Topology.PolyMesh,System.Collections.Generic.IReadOnlyList{Sculta.Primitives.Topology.PolyMesh},Sculta.Kernel.Boolean.BoolOp,System.UInt32)">
+            <summary>
+            Batch-accelerated union or difference against multiple tools (e.g. hole
+            patterns), chunking disjoint tools and automatically falling back to
+            sequential booleans if needed.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Boolean.Internal.CdtScratch">
+            <summary>
+            Small constrained Delaunay triangulation of one triangle with interior
+            points and segments, used by <see cref="T:Sculta.Kernel.Boolean.Internal.ExactTriangleSplitter"/> to cut a
+            triangle exactly along its intersection segments. Port of upstream
+            <c>sculta-core/src/cdt.rs</c>.
+            </summary>
+        </member>
+        <member name="P:Sculta.Kernel.Boolean.Internal.CdtScratch.Keep">
+            <summary>-1 = discard, 0 = keep as-is, 1 = keep flipped.</summary>
+        </member>
+        <member name="M:Sculta.Kernel.Boolean.Internal.CdtScratch.ComputeRegions">
+            <summary>
+            Labels connected triangle regions separated by <c>fixed</c> edges into
+            <see cref="P:Sculta.Kernel.Boolean.Internal.CdtScratch.Label"/> and returns the number of distinct regions.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Boolean.Internal.ConstrainedDelaunay">
+            <summary>
+            Counter-clockwise triangles over <see cref="P:Sculta.Kernel.Boolean.Internal.ConstrainedDelaunay.Points"/>; <c>Neighbors[t][i]</c>
+            is the triangle across the edge opposite vertex <c>i</c> of <c>t</c>, and
+            <c>Fixed[t][i]</c> marks that edge as a constraint (or outer boundary).
+            </summary>
+        </member>
+        <member name="M:Sculta.Kernel.Boolean.Internal.ConstrainedDelaunay.CollectCrossingsWalk(System.Int32,System.Int32,System.Collections.Generic.Queue{System.ValueTuple{System.Int32,System.Int32}})">
+            <summary>
+            Returns 1 if crossings were collected cleanly, 0 if a fixed edge blocks
+            constraint recovery, or <c>null</c> to fall back to a full scan.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Boolean.Internal.CsgTriangle">
+            <summary>
+            A single oriented triangle carrying the material, tag, lineage, and
+            optional analytic surface reference that must survive the boolean pipeline.
+            </summary>
+        </member>
+        <member name="M:Sculta.Kernel.Boolean.Internal.CsgTriangle.#ctor(Sculta.Primitives.Math.Vec3,Sculta.Primitives.Math.Vec3,Sculta.Primitives.Math.Vec3,Sculta.Primitives.Topology.LineageId,System.UInt32,System.UInt16,System.Collections.Immutable.ImmutableArray{System.String},System.Boolean,System.Nullable{Sculta.Primitives.Analytic.SurfaceRef})">
+            <summary>
+            A single oriented triangle carrying the material, tag, lineage, and
+            optional analytic surface reference that must survive the boolean pipeline.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Boolean.Internal.ExactTriangleSplitter">
+            <summary>
+            Exact per-triangle arrangement split using <see cref="T:Sculta.Kernel.Boolean.Internal.ConstrainedDelaunay"/>:
+            intersects each hit triangle against opposing triangles with bit-identical
+            lexicographically ordered edge points, triangulates only the exact segments
+            (plus graded edge Steiner points), classifies each region once, and falls
+            back to <see cref="T:Sculta.Kernel.Boolean.Internal.GuardedPlaneSplitter"/> whenever a case is outside what
+            it proves exact. Port of <c>split_tri_arrangement</c> in
+            <c>sculta-core/src/boolean.rs</c>.
+            </summary>
+        </member>
+        <member name="M:Sculta.Kernel.Boolean.Internal.ExactTriangleSplitter.ComputeLongEdgePoints(Sculta.Kernel.Boolean.Internal.CsgTriangle@,System.Double,Sculta.Primitives.Math.Aabb@,System.Collections.Generic.List{Sculta.Primitives.Math.Vec3})">
+            <summary>
+            Computes deterministic edge-subdivision points along edges of <paramref name="tri"/>
+            longer than <paramref name="splitLen"/> that overlap <paramref name="near"/>.
+            </summary>
+        </member>
+        <member name="M:Sculta.Kernel.Boolean.Internal.ExactTriangleSplitter.TrySplitTriangle(Sculta.Kernel.Boolean.Internal.CsgTriangle@,System.ReadOnlySpan{System.Int32},System.ReadOnlySpan{Sculta.Kernel.Boolean.Internal.CsgTriangle},Sculta.Kernel.Spatial.Internal.TriangleBvh,Sculta.Kernel.Boolean.BoolOp,System.Boolean,System.Double,Sculta.Primitives.Math.Aabb@,System.Collections.Generic.List{Sculta.Kernel.Boolean.Internal.CsgTriangle},System.Collections.Generic.List{System.ValueTuple{Sculta.Primitives.Math.Vec3,Sculta.Primitives.Math.Vec3}},System.Collections.Generic.List{System.Int32},System.Collections.Generic.List{Sculta.Primitives.Math.Vec3},Sculta.Kernel.Boolean.Internal.CdtScratch)">
+            <summary>
+            Attempts to split (or emit whole) <paramref name="tri"/> via exact CDT
+            arrangement. Returns <c>false</c> (emitting nothing) if the caller should
+            fall back to <see cref="T:Sculta.Kernel.Boolean.Internal.GuardedPlaneSplitter"/>.
+            </summary>
+        </member>
+        <member name="M:Sculta.Kernel.Boolean.Internal.ExactTriangleSplitter.EmitWholeTriangle(Sculta.Kernel.Boolean.Internal.CsgTriangle@,System.Collections.Generic.List{Sculta.Primitives.Math.Vec3},System.Boolean,System.Boolean,Sculta.Kernel.Boolean.BoolOp,System.Collections.Generic.List{Sculta.Kernel.Boolean.Internal.CsgTriangle},Sculta.Kernel.Boolean.Internal.CdtScratch)">
+            <summary>
+            Emits a non-intersecting triangle, subdivided at <paramref name="steiner"/>
+            points when present so neighbor edges stay graded without T-junctions.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Boolean.Internal.GeneralizedWindingClassifier">
+            <summary>
+            Classifies every CSG fragment against the opposing solid using exact
+            Van Oosterom–Strackee solid angles, with deterministic coplanar tie-breaking
+            so flush faces never create double walls or open gaps.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Boolean.Internal.GuardedPlaneSplitter">
+            <summary>
+            Clips candidate triangles against overlapping cutter planes using
+            stack-inline <see cref="T:Sculta.Primitives.Topology.InlineBuffer8`1"/> buffers and guards against
+            near-parallel grazing splits.
+            </summary>
+        </member>
+        <member name="M:Sculta.Kernel.Boolean.Internal.GuardedPlaneSplitter.SplitAgainstCutters(Sculta.Kernel.Boolean.Internal.CsgTriangle@,System.ReadOnlySpan{Sculta.Kernel.Boolean.Internal.CsgTriangle},System.ReadOnlySpan{System.Int32},System.Collections.Generic.List{Sculta.Kernel.Boolean.Internal.CsgTriangle})">
+            <summary>
+            Splits a single hit triangle against all overlapping triangles from the
+            opposing BVH, returning fragments that do not cross any cutter surface.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Boolean.Internal.LinkConditionSimplifier">
+            <summary>
+            Collapses redundant interior coplanar vertices introduced by planar CSG
+            splits while respecting the topological link condition
+            <c>Link(u) ∩ Link(v) = Link(uv)</c>.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Boolean.Internal.TopologicalRepairPipeline">
+            <summary>
+            Zero-<c>Dictionary</c>-iteration deterministic repair pipeline that turns
+            surviving unit-space CSG triangles into a watertight world-space mesh:
+            quantized welding, degenerate pruning, coincident-face cancellation,
+            boundary T-junction splitting, material unification, and freeze.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Boolean.Internal.TopologicalRepairPipeline.BoundaryCandidateIndex">
+            <summary>
+            X-slab index over boundary vertices. T-junction candidates must lie on
+            the edge segment, so an AABB prefilter is exact; the slabs turn the
+            previous all-vertices scan into a short per-edge range walk.
+            </summary>
+        </member>
+        <member name="M:Sculta.Kernel.Boolean.Internal.TopologicalRepairPipeline.SplitTouchingSolids(System.Collections.Generic.List{Sculta.Primitives.Math.Vec3},System.Collections.Generic.List{Sculta.Kernel.Boolean.Internal.TopologicalRepairPipeline.IndexedTri})">
+            <summary>
+            Separates solids that touch only along an edge or at a vertex (e.g.
+            mutually tangent cylinders) by ordering faces around non-manifold edges
+            by angle, pairing alternating solid wedges, and duplicating pinched
+            vertices per connected fan — without moving any geometry. Port of
+            <c>split_touching_solids</c> in <c>sculta-core/src/boolean.rs</c>.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Boolean.Internal.UnitCubeNormalizer">
+            <summary>
+            Maps the combined operand AABB uniformly into <c>[-1, 1]^3</c> so split and
+            weld tolerances behave identically at any user modeling scale.
+            </summary>
+        </member>
+        <member name="M:Sculta.Kernel.Boolean.Internal.UnitCubeNormalizer.#ctor(Sculta.Primitives.Math.Vec3,System.Double)">
+            <summary>
+            Maps the combined operand AABB uniformly into <c>[-1, 1]^3</c> so split and
+            weld tolerances behave identically at any user modeling scale.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Boolean.SmoothBoolOp">
+            <summary>Smooth SDF boolean operation kind.</summary>
+        </member>
+        <member name="F:Sculta.Kernel.Boolean.SmoothBoolOp.Union">
+            <summary>Smooth filleted union (<c>smin(da, db, k)</c>).</summary>
+        </member>
+        <member name="F:Sculta.Kernel.Boolean.SmoothBoolOp.Difference">
+            <summary>Smooth filleted difference (<c>smax(da, -db, k)</c>).</summary>
+        </member>
+        <member name="F:Sculta.Kernel.Boolean.SmoothBoolOp.Intersection">
+            <summary>Smooth filleted intersection (<c>smax(da, db, k)</c>).</summary>
+        </member>
+        <member name="T:Sculta.Kernel.Boolean.SdfSmoothBoolean">
+            <summary>
+            Pure-C# localized SDF smooth boolean blending ("fillet any boolean":
+            <c>smooth_add</c>, <c>smooth_cut</c>, <c>smooth_intersect</c>) — upstream <c>sdf_blend.rs</c>.
+            Guarantees watertight, zero-non-manifold (<c>WT=ok NM=0 B=0</c>) output with Newton-Raphson
+            projection onto the exact C¹ zero-isosurface and material preservation.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Codecs.BinaryCodecs">
+            <summary>
+            Pure-managed binary codecs used by importers, exporters, and the universal converter
+            (RFC 4648 Base64, CRC-32, and minimal bounded ZIP archive extraction).
+            </summary>
+        </member>
+        <member name="M:Sculta.Kernel.Codecs.BinaryCodecs.Base64Encode(System.ReadOnlySpan{System.Byte})">
+            <summary>Encodes bytes as standard RFC 4648 Base64 with '=' padding.</summary>
+        </member>
+        <member name="M:Sculta.Kernel.Codecs.BinaryCodecs.Base64Decode(System.ReadOnlySpan{System.Char},System.Int32)">
+            <summary>
+            Decodes standard or URL-safe Base64 text (skipping ASCII whitespace) up to <paramref name="maxOutput"/> bytes.
+            </summary>
+        </member>
+        <member name="M:Sculta.Kernel.Codecs.BinaryCodecs.ReadZipEntries(System.Byte[],System.Int32,System.Int32)">
+            <summary>
+            Reads entries from a ZIP archive (Stored and DEFLATE) with per-entry and total expansion caps.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Curves.CurveService">
+            <summary>Public facade over the spline and sweep workers.</summary>
+        </member>
+        <member name="T:Sculta.Kernel.Curves.ICurveService">
+            <summary>
+            Spline evaluation and profile/rail sweeping.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Curves.Internal.CurveAndSweepWorker">
+            <summary>
+            De Casteljau Bézier evaluation, clamped Cox-de Boor NURBS evaluation,
+            hole-bridged 2D extrusion, and tapered/twisted parallel-transport sweeps.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Deform.IMeshDeformationService">
+            <summary>
+            Non-linear mesh deformation: simple bend/twist/taper, path warps, and
+            trilinear free-form lattice mapping.
+            </summary>
+        </member>
+        <member name="M:Sculta.Kernel.Deform.IMeshDeformationService.DeformLattice(Sculta.Primitives.Topology.PolyMesh,System.ReadOnlySpan{Sculta.Primitives.Math.Vec3},System.UInt32)">
+            <summary>
+            Trilinear 3D Free-Form Deformation (FFD) mapping the mesh AABB into 8 corner control points
+            in (x, y, z) bit order: [000, 100, 010, 110, 001, 101, 011, 111].
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Deform.Internal.MeshDeformWorker">
+            <summary>
+            Watertight midpoint pre-subdivision plus arc-length bend, twist, taper,
+            parallel-transport curve warping, and trilinear FFD lattice deformation.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Deform.MeshDeformationService">
+            <summary>Public facade over the non-linear deformation workers.</summary>
+        </member>
+        <member name="T:Sculta.Kernel.Deform.SimpleDeformMode">
+            <summary>Built-in non-linear deformation modes.</summary>
+        </member>
+        <member name="T:Sculta.Kernel.EdgeKeyComparer">
+            <summary>
+            Equality comparer for bit-packed edge keys produced by
+            <c>EdgeKey.Undirected</c> and <c>EdgeKey.DirectedPacked</c>.
+            <para>
+            The default <see cref="T:System.UInt64"/> hash is the XOR of the packed vertex halves.
+            Grid-like vertex numbering (remeshed or subdivided meshes) makes that hash
+            collapse onto a small range of buckets, turning hash lookups quadratic.
+            SplitMix64 finalization distributes the high vertex bits into the bucket
+            index while equality stays exact.
+            </para>
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.FastHash">
+            <summary>
+            Unseeded, deterministic multiplicative hash helpers for kernel-internal keys
+            (vertex indices, edge keys, grid cells). Never use for untrusted text keys.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Features.IMeshFeatureExtractor">
+            <summary>Deterministic, tag-free geometric fact extraction (planes, bores, symmetry, wall thickness).</summary>
+        </member>
+        <member name="T:Sculta.Kernel.Invariants.CraftsmanshipLinter">
+            <summary>
+            Zero-ML Layer A linter: watertightness, degenerate-face fraction,
+            thin-wall proxy, extreme aspect ratio, raw primitives, and the pairwise
+            assembly contact graph.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Invariants.ICraftsmanshipLinter">
+            <summary>Deterministic Layer A craftsmanship checks and assembly contacts.</summary>
+        </member>
+        <member name="T:Sculta.Kernel.Invariants.IInvariantVerifier">
+            <summary>Computes the topological and geometric health report for a mesh.</summary>
+        </member>
+        <member name="M:Sculta.Kernel.Invariants.IInvariantVerifier.ComputeCertified(Sculta.Primitives.Topology.PolyMesh)">
+            <summary>Uses the mesh certificate when valid; otherwise identical to <see cref="M:Sculta.Kernel.Invariants.IInvariantVerifier.Compute(Sculta.Primitives.Topology.PolyMesh)"/>.</summary>
+        </member>
+        <member name="T:Sculta.Kernel.Invariants.Internal.PathHalvingDsu">
+            <summary>
+            Allocation-minimal disjoint-set union with path halving and union by rank
+            for O(alpha(V)) connected-component counting.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Invariants.Internal.PinchVertexDetector">
+            <summary>
+            Detects bowtie / pinch vertices whose incident faces split into two or more
+            edge-disconnected umbrellas. Uses flat CSR corner adjacency with no
+            per-vertex heap lists or dictionaries.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Invariants.MeshInvariantsVerifier">
+            <summary>
+            Single-pass invariant verifier: divergence volume, surface area, NaN
+            detection, bit-packed half-edge manifold/winding audit, Union-Find
+            component analysis, Euler genus, and CSR pinch-vertex detection.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Operations.AlignMode">
+            <summary>Which side of a mesh's bounding box an alignment targets.</summary>
+        </member>
+        <member name="T:Sculta.Kernel.Operations.BevelResult">
+            <summary>
+            Result of a bevel operation: the beveled mesh plus an optional diagnostic
+            warning (for clamped widths or fallback paths).
+            </summary>
+        </member>
+        <member name="M:Sculta.Kernel.Operations.BevelResult.#ctor(Sculta.Primitives.Topology.PolyMesh,System.String)">
+            <summary>
+            Result of a bevel operation: the beveled mesh plus an optional diagnostic
+            warning (for clamped widths or fallback paths).
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Operations.IMeshOperationService">
+            <summary>
+            Semantic mesh modifiers. Implementations are immutable facades over internal
+            workers; callers depend only on this interface.
+            </summary>
+        </member>
+        <member name="M:Sculta.Kernel.Operations.IMeshOperationService.ApplyMaterial(Sculta.Primitives.Topology.PolyMesh,Sculta.Primitives.Materials.MaterialDescriptor,Sculta.Primitives.Selectors.FaceSelector)">
+            <summary>
+            Assigns a PBR material to every face matched by <paramref name="selector"/>
+            (or to every face when it is null), reusing an identical existing palette
+            entry when possible.
+            </summary>
+        </member>
+        <member name="M:Sculta.Kernel.Operations.IMeshOperationService.SmoothNormals(Sculta.Primitives.Topology.PolyMesh,System.Double,System.Boolean)">
+            <summary>Sets the auto-smooth threshold used for display normals.</summary>
+        </member>
+        <member name="M:Sculta.Kernel.Operations.IMeshOperationService.FlatNormals(Sculta.Primitives.Topology.PolyMesh)">
+            <summary>Disables auto-smoothing so every face renders with a flat normal.</summary>
+        </member>
+        <member name="M:Sculta.Kernel.Operations.IMeshOperationService.Tangents(Sculta.Primitives.Topology.PolyMesh,Sculta.Primitives.Rendering.TangentMode,System.UInt32)">
+            <summary>Attaches a tangent-generation directive for glTF export.</summary>
+        </member>
+        <member name="M:Sculta.Kernel.Operations.IMeshOperationService.VColor(Sculta.Primitives.Topology.PolyMesh,Sculta.Primitives.Rendering.VColorParams,System.UInt32)">
+            <summary>Bakes per-corner display colours for glTF <c>COLOR_0</c> export.</summary>
+        </member>
+        <member name="M:Sculta.Kernel.Operations.IMeshOperationService.AddDecalAnchor(Sculta.Primitives.Topology.PolyMesh,Sculta.Primitives.Rendering.DecalAnchor,System.UInt32)">
+            <summary>Adds or replaces a named decal anchor frame.</summary>
+        </member>
+        <member name="M:Sculta.Kernel.Operations.IMeshOperationService.SetPivot(Sculta.Primitives.Topology.PolyMesh,Sculta.Primitives.Rendering.Pivot)">
+            <summary>Sets the export pivot of one part.</summary>
+        </member>
+        <member name="T:Sculta.Kernel.Operations.Internal.BevelWorker">
+            <summary>
+            Edge bevel with three paths: a hole-preserving vertical Z-prism fillet, a
+            layered top/bottom rim bevel that preserves opposite-rim work, and a general
+            1-segment chamfer for arbitrary manifold polyhedra (full or partial edge sets).
+            </summary>
+        </member>
+        <member name="M:Sculta.Kernel.Operations.Internal.BevelWorker.FilletCcwPolygon2D(System.ReadOnlySpan{System.ValueTuple{System.Double,System.Double}},System.Double,System.Int32)">
+            <summary>
+            Fillets every sharp corner (>= 20 deg turn) of a CCW 2D polygon, preserving
+            exact tangent arcs on both convex and concave (reflex) corners.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Operations.Internal.CatmullClarkWorker">
+            <summary>
+            Zero-dictionary, sort-based Catmull-Clark subdivision preserving face
+            materials and tags, with optional sharp-crease preservation.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Operations.Internal.Extrude2DWorker">
+            <summary>
+            Watertight 2D polygon extrusion. Convex loops without holes keep single-face
+            top/bottom caps so later rim bevels stay exact; concave loops and up to 32
+            through-holes go through mutual-visibility bridge stitching plus ear clipping.
+            </summary>
+        </member>
+        <member name="M:Sculta.Kernel.Operations.Internal.Extrude2DWorker.FindMutualVisibilityBridgeIndex(System.Collections.Generic.List{System.ValueTuple{System.Double,System.Double}},System.ValueTuple{System.Double,System.Double})">
+            <summary>
+            Eberly mutual-visibility bridge: casts a +X ray from the hole's rightmost
+            vertex M and picks the closest visible merged-polygon vertex.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Operations.Internal.ExtrudeAndInsetWorker">
+            <summary>
+            Outward patch extrusion, inward pocket cutting through a watertight prism
+            tool, and uniform per-edge face inset preserving materials and lineage.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Operations.Internal.MeshBuilderHelpers">
+            <summary>
+            Shared internal helpers for material-preserving mesh concatenation,
+            outward-winding verification, and 2D polygon insetting.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Operations.Internal.PatternAndPlacementWorker">
+            <summary>
+            Mirror, linear/radial patterns (disjoint-AABB fast path up to 256 instances,
+            overlapping CSG unions capped at 64), and relational placement.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Operations.Internal.ShellAndSolidifyWorker">
+            <summary>
+            Shell subtracts a scaled cavity through CSG. Solidify is a true normal-offset
+            modifier using angle-weighted vertex pseudonormals and even-thickness miter
+            clamping [1.0, 2.2], supporting concave shapes and open-top rim bridging.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Operations.Internal.ZPrismFootprint">
+            <summary>
+            Z-extents and planar cross-section of an axis-aligned prism, with the outer
+            loop stored CCW and every through-hole loop stored CW (viewed from +Z).
+            </summary>
+        </member>
+        <member name="M:Sculta.Kernel.Operations.Internal.ZPrismFootprint.#ctor(System.Double,System.Double,System.ValueTuple{System.Double,System.Double}[],System.Collections.Generic.List{System.ValueTuple{System.Double,System.Double}[]})">
+            <summary>
+            Z-extents and planar cross-section of an axis-aligned prism, with the outer
+            loop stored CCW and every through-hole loop stored CW (viewed from +Z).
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Operations.Internal.ZPrismFootprintExtractor">
+            <summary>
+            Extracts a <see cref="T:Sculta.Kernel.Operations.Internal.ZPrismFootprint"/> from any watertight axis-aligned
+            Z-prism, including CSG-triangulated caps and up to 32 inner through-holes.
+            Deterministic sorted half-edge boundary walking, collinear simplification,
+            and 2D containment/intersection guards keep the extraction exact.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Operations.MeshOperationService">
+            <summary>Public facade over <see cref="T:Sculta.Kernel.Operations.IMeshOperationService"/> workers.</summary>
+        </member>
+        <member name="T:Sculta.Kernel.Policies.ClusterPackFeatures">
+            <summary>
+            Twelve input features describing an instance cluster for the scene packing
+            micro-policy.
+            </summary>
+        </member>
+        <member name="M:Sculta.Kernel.Policies.ClusterPackFeatures.#ctor(System.Int32,System.Int32,System.Double,System.Double,System.Boolean,System.Boolean,System.Boolean)">
+            <summary>
+            Twelve input features describing an instance cluster for the scene packing
+            micro-policy.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Policies.ScenePackPolicy">
+            <summary>
+            Static signed-nibble int4 multilayer perceptron (12 -> 8 -> 4) selecting the
+            scene packing regime for the glTF exporter. Zero heap allocation, zero
+            external dependencies, and bit-exact across x86, ARM, and WASM.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Policies.ScenePackStrategy">
+            <summary>Packing regime chosen for a scene cluster by the static int4 policy.</summary>
+        </member>
+        <member name="T:Sculta.Kernel.Policies.UvPolicy">
+            <summary>
+            One of the twelve UV unwrapping and atlas packing strategy arms embossed in
+            the static contextual bandit table.
+            </summary>
+        </member>
+        <member name="M:Sculta.Kernel.Policies.UvPolicy.#ctor(System.Double,System.Double,System.Int32,System.Double,System.Int32,System.Double,System.Double,System.Double,System.Int32,System.Int32,System.Byte,System.Byte,System.Boolean)">
+            <summary>
+            One of the twelve UV unwrapping and atlas packing strategy arms embossed in
+            the static contextual bandit table.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Policies.UvSplitPreRanker">
+            <summary>
+            Static 16 -> 24 -> 12 -> 1 offset-binary int4 pre-ranker scoring candidate
+            chart split cuts before sparse LSCM is run on the top candidates.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Policies.UvStrategyBandit">
+            <summary>
+            Scale- and translation-invariant 16-dimensional mesh feature extractor plus
+            the static 16 -> 24 -> 16 -> 12 offset-binary int4 contextual bandit.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Primitives.Builders.GearBuilder">
+            <summary>
+            Involute-approximated metric spur gear with an optional exact bore. Tooth 0
+            is centered on +X and the solid spans z in [-height/2, +height/2].
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Primitives.Builders.IcosphereBuilder">
+            <summary>
+            Deterministic subdivided icosahedron. Each subdivision level splits every
+            triangle into four and projects the new edge midpoints back onto the sphere,
+            giving exactly 20 * 4^n triangular faces. Mirrors the upstream
+            <c>make_icosphere</c>: invalid radii yield an empty mesh and out-of-range
+            levels are clamped; the language layer is responsible for rejecting them.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Primitives.Builders.PipeAndThreadBuilder">
+            <summary>
+            Exact genus-1 annular pipe and a helical V-thread shaft. Both generators are
+            watertight by construction and never invoke CSG.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Primitives.Builders.SheetBuilder">
+            <summary>
+            Watertight thickened 3D parametric surface built from a rectangular grid of
+            points: an open-edged cloth/panel patch sealed along all four rims, or a
+            seamlessly wrapped mantle when the U direction is closed.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Primitives.Builders.Text3DBuilder">
+            <summary>
+            Watertight 5x7 block-stroke extruded typography. Contiguous horizontal pixel
+            runs merge into disjoint bars with a small inter-row gap, so adjacent rows
+            never create non-manifold edges.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Primitives.Builders.TubeAndArcBuilder">
+            <summary>
+            Twist-free parallel-transport sweep with exact miter-plane joints, shared by
+            the tube and arc-tube generators (and reusable by later curve sweeps).
+            </summary>
+        </member>
+        <member name="M:Sculta.Kernel.Primitives.Builders.TubeAndArcBuilder.AddSweepRings(Sculta.Primitives.Topology.PolyMeshBuilder,System.Collections.Generic.IReadOnlyList{Sculta.Primitives.Math.Vec3},System.Boolean,Sculta.Primitives.Math.Vec3,System.String,System.Func{System.Int32,System.ValueTuple{System.Double,System.Double}[]})">
+            <summary>
+            Adds twist-free parallel-transport cross-section rings with exact miter
+            plane joints. Shared by tube, arc tube, and later curve sweeps.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Primitives.IPrimitiveFactory">
+            <summary>
+            Watertight parametric primitive generators. All solids are centered on the
+            origin, use right-handed Z-up coordinates, and carry outward winding with
+            semantic face tags.
+            </summary>
+        </member>
+        <member name="M:Sculta.Kernel.Primitives.IPrimitiveFactory.CreateIcosphere(System.Double,System.Int32,System.UInt32)">
+            <summary>
+            Uniform geodesic sphere with exactly 20 * 4^subdivisions triangular faces.
+            <paramref name="subdivisions"/> must be in [0, 5].
+            </summary>
+        </member>
+        <member name="M:Sculta.Kernel.Primitives.IPrimitiveFactory.CreateSheet(System.ReadOnlySpan{System.ReadOnlyMemory{Sculta.Primitives.Math.Vec3}},System.Double,System.Boolean,System.UInt32)">
+            <summary>
+            Watertight thickened 3D surface sheet from a uniform rows x cols grid.
+            <paramref name="wrapU"/> closes the U direction into a draped mantle.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Primitives.MeshWinding">
+            <summary>Signed-volume helpers used to normalize generated winding.</summary>
+        </member>
+        <member name="M:Sculta.Kernel.Primitives.MeshWinding.SignedVolume(Sculta.Primitives.Topology.PolyMesh)">
+            <summary>Divergence-theorem volume of a closed fan-triangulated mesh.</summary>
+        </member>
+        <member name="M:Sculta.Kernel.Primitives.MeshWinding.EnsureOutward(Sculta.Primitives.Topology.PolyMesh)">
+            <summary>
+            Returns the same solid with reversed face winding when its signed volume
+            is negative. Empty and open meshes are returned unchanged.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Remesh.Internal.DirectPlaneBisector">
+            <summary>
+            Exact half-space clipping with shared edge-intersection vertices and
+            multi-loop, hole-aware planar capping.
+            </summary>
+        </member>
+        <member name="M:Sculta.Kernel.Remesh.Internal.DirectPlaneBisector.ExtractNakedPlaneBoundaryEdges(Sculta.Primitives.Topology.PolyMesh,Sculta.Primitives.Math.Vec3,System.Double,System.Double)">
+            <summary>
+            Extracts all directed half-edges (u -> v) needed to close the open planar cut boundary:
+            if the clipped shell has a naked half-edge (a -> b) on the plane, the cap requires (b -> a).
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Remesh.Internal.SurfaceNetsVoxelizer">
+            <summary>
+            Exact X-scanline Jordan-curve parity voxelizer plus Surface Nets dual
+            contouring and flat-CSR Taubin smoothing.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Remesh.IRemeshService">
+            <summary>
+            Voxel remeshing and exact planar bisection.
+            </summary>
+        </member>
+        <member name="M:Sculta.Kernel.Remesh.IRemeshService.RemeshVoxel(Sculta.Primitives.Topology.PolyMesh,System.Double,System.UInt32)">
+            <summary>
+            Exact X-scanline Jordan-curve ray-triangle parity voxelizer plus Surface Nets
+            dual contouring with flat-CSR Taubin smoothing. Produces a closed manifold.
+            </summary>
+        </member>
+        <member name="M:Sculta.Kernel.Remesh.IRemeshService.Bisect(Sculta.Primitives.Topology.PolyMesh,Sculta.Primitives.Math.Vec3,System.Double,System.Boolean,System.UInt32)">
+            <summary>
+            Exact watertight plane bisect: cuts mesh along n . x = offset, keeping n . x &lt;= offset
+            (or n . x &gt;= offset when clearInner == true) with a shared-vertex manifold planar cap.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Remesh.RemeshService">
+            <summary>Public facade over the remesh workers.</summary>
+        </member>
+        <member name="T:Sculta.Kernel.Rendering.CameraFrame">
+            <summary>
+            Explicit camera frame in Sculta's right-handed Z-up coordinates. Supply
+            exactly one of <see cref="P:Sculta.Kernel.Rendering.CameraFrame.OrthoHeight"/> (positive) or
+            <see cref="P:Sculta.Kernel.Rendering.CameraFrame.FovYDegrees"/> (strictly inside <c>(0, 180)</c>).
+            Port of <c>sculta-core/src/render/camera.rs</c>.
+            </summary>
+        </member>
+        <member name="M:Sculta.Kernel.Rendering.CameraFrame.#ctor(Sculta.Primitives.Math.Vec3,Sculta.Primitives.Math.Vec3,Sculta.Primitives.Math.Vec3,System.Int32,System.Int32,System.Nullable{System.Double},System.Nullable{System.Double})">
+            <summary>
+            Explicit camera frame in Sculta's right-handed Z-up coordinates. Supply
+            exactly one of <see cref="P:Sculta.Kernel.Rendering.CameraFrame.OrthoHeight"/> (positive) or
+            <see cref="P:Sculta.Kernel.Rendering.CameraFrame.FovYDegrees"/> (strictly inside <c>(0, 180)</c>).
+            Port of <c>sculta-core/src/render/camera.rs</c>.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Rendering.RenderMode">
+            <summary>Diagnostic studio render mode (upstream <c>RenderMode</c>).</summary>
+        </member>
+        <member name="T:Sculta.Kernel.Rendering.PreviewOptions">
+            <summary>Optional preview flags for studio PNG renders.</summary>
+        </member>
+        <member name="M:Sculta.Kernel.Rendering.PreviewOptions.#ctor(System.Boolean,System.Boolean,System.Boolean,Sculta.Kernel.Rendering.RenderMode)">
+            <summary>Optional preview flags for studio PNG renders.</summary>
+        </member>
+        <member name="T:Sculta.Kernel.Rendering.Internal.PngEncoder">
+            <summary>
+            Zero-dependency, NativeAOT-safe PNG writer using PNG Sub row filtering over
+            BCL <see cref="T:System.IO.Compression.ZLibStream"/> and IEEE 802.3 CRC-32.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Rendering.Internal.SoftwareFramebuffer">
+            <summary>
+            RGB24 + float depth framebuffer with Sculta's studio gradient, branchless
+            8-neighbour SSAO-lite, silhouette darkening, and 5x7 label font.
+            </summary>
+        </member>
+        <member name="M:Sculta.Kernel.Rendering.Internal.SoftwareFramebuffer.ApplySsaoAndSilhouettes(System.Int32,System.Int32,System.Int32,System.Int32)">
+            <summary>
+            Branchless screen-space ambient occlusion (cavity darkening) plus the
+            outer/step depth silhouette pass.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Rendering.Internal.SoftwareQuadRasterizer">
+            <summary>
+            Thread-local pooled orthographic rasterizer supporting single-part and
+            multi-part scenes with display-sRGB PBR shading, Z-tested sharp edges,
+            SSAO-lite silhouettes, and all seven view presets.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Rendering.Internal.SvgBlueprintDrafter">
+            <summary>
+            Drafts a self-contained 1200x900 engineering drawing with third-angle
+            orthographic views, a shaded isometric panel, unit-aware dimensions, and an
+            ISO-style title block.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Rendering.ISoftwareRenderer">
+            <summary>
+            Zero-GPU deterministic rendering: studio PNG frames and dimensioned SVG
+            engineering blueprints.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Rendering.RenderView">
+            <summary>Named orthographic or quad studio camera preset.</summary>
+        </member>
+        <member name="T:Sculta.Kernel.Rendering.SoftwareRenderer">
+            <summary>Public facade over the pooled software rasterizer and SVG drafter.</summary>
+        </member>
+        <member name="T:Sculta.Kernel.Repair.MeshRepairService">
+            <summary>
+            Pure-C# topology-preserving 6-stage mesh healing and repair (upstream <c>repair.rs</c>):
+            1. Sanitize non-finite/degenerate faces and deduplicate faces
+            2. Adaptive spatial-hash vertex welding
+            3. Open-boundary T-junction edge splitting
+            4. Non-manifold excess-face pruning
+            5. Connected-component BFS winding propagation &amp; outward orientation
+            6. Newell-plane ear-clipping boundary hole filling
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Selectors.Internal.HalfEdgeAdjacency">
+            <summary>
+            Zero-dictionary deterministic edge adjacency built by sorting bit-packed
+            undirected edge keys. Incident faces are ordered by face index, not hash.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Selectors.ResolvedEdge">
+            <summary>
+            Canonical undirected mesh edge (VertexA &lt; VertexB) with incident face
+            metadata. Boundary edges have <see cref="P:Sculta.Kernel.Selectors.ResolvedEdge.FaceB"/> = -1.
+            </summary>
+        </member>
+        <member name="M:Sculta.Kernel.Selectors.ResolvedEdge.#ctor(System.Int32,System.Int32,System.Int32,System.Int32,System.Double)">
+            <summary>
+            Canonical undirected mesh edge (VertexA &lt; VertexB) with incident face
+            metadata. Boundary edges have <see cref="P:Sculta.Kernel.Selectors.ResolvedEdge.FaceB"/> = -1.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Selectors.SelectorResolver">
+            <summary>
+            Deterministic resolver for semantic face and edge selectors. Allocates a
+            fresh adjacency per edge query and never iterates unordered hash sets.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Sketch.BoolOp2d">
+            <summary>2D boolean operation kind.</summary>
+        </member>
+        <member name="T:Sculta.Kernel.Sketch.JoinStyle2d">
+            <summary>Corner join style for 2D polygon offsetting.</summary>
+        </member>
+        <member name="T:Sculta.Kernel.Sketch.Sketch2D">
+            <summary>
+            Pure-C# 2D parametric sketch primitives, corner fillets/chamfers, polygon offsets,
+            exact planar-arrangement 2D booleans, region extrusion, and face-grid clipping
+            (upstream <c>sketch2d.rs</c>).
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Spatial.Internal.PlaneSlicer">
+            <summary>
+            Exact horizontal cross-section slicer. Triangle-plane segments are oriented
+            by the surface normal so outer loops are CCW and holes are CW; the shoelace
+            sum then yields net area without an explicit hole graph.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Spatial.Internal.TriangleBvh">
+            <summary>
+            Flat contiguous BVH over fan-triangulated mesh faces. Supports generalized
+            winding containment, box overlap queries, and dual-tree minimum distance.
+            </summary>
+        </member>
+        <member name="M:Sculta.Kernel.Spatial.Internal.TriangleBvh.ContainsPoint(Sculta.Primitives.Math.Vec3)">
+            <summary>
+            Generalized winding number W(p) from Van Oosterom–Strackee solid angles.
+            A closed, outward-wound solid contains p when |W(p)| is at least 0.5.
+            </summary>
+        </member>
+        <member name="M:Sculta.Kernel.Spatial.Internal.TriangleBvh.ComputeMinDistance(Sculta.Kernel.Spatial.Internal.TriangleBvh,Sculta.Kernel.Spatial.Internal.TriangleBvh,Sculta.Primitives.Math.Vec3@,Sculta.Primitives.Math.Vec3@)">
+            <summary>Dual-tree branch-and-bound minimum surface distance between two meshes.</summary>
+        </member>
+        <member name="T:Sculta.Kernel.Spatial.Internal.TrianglePrimitives">
+            <summary>
+            Double-precision computational geometry kernels: point-to-triangle and
+            segment-to-segment closest points, triangle distance/intersection, and
+            Van Oosterom–Strackee solid-angle winding.
+            </summary>
+        </member>
+        <member name="M:Sculta.Kernel.Spatial.Internal.TrianglePrimitives.SolidAngle(Sculta.Primitives.Math.Vec3,Sculta.Primitives.Math.Vec3,Sculta.Primitives.Math.Vec3,Sculta.Primitives.Math.Vec3)">
+            <summary>
+            Signed solid angle subtended by triangle (a, b, c) at point p using the
+            exact Van Oosterom–Strackee formula.
+            </summary>
+        </member>
+        <member name="M:Sculta.Kernel.Spatial.Internal.TrianglePrimitives.ClosestPointOnTriangle(Sculta.Primitives.Math.Vec3,Sculta.Primitives.Math.Vec3,Sculta.Primitives.Math.Vec3,Sculta.Primitives.Math.Vec3)">
+            <summary>Ericson's Voronoi-region closest point on triangle (a, b, c) to point p.</summary>
+        </member>
+        <member name="M:Sculta.Kernel.Spatial.Internal.TrianglePrimitives.SegmentSegmentDistanceSquared(Sculta.Primitives.Math.Vec3,Sculta.Primitives.Math.Vec3,Sculta.Primitives.Math.Vec3,Sculta.Primitives.Math.Vec3,Sculta.Primitives.Math.Vec3@,Sculta.Primitives.Math.Vec3@)">
+            <summary>Closest points between segments [p1, q1] and [p2, q2].</summary>
+        </member>
+        <member name="M:Sculta.Kernel.Spatial.Internal.TrianglePrimitives.TriangleTriangleDistanceSquared(Sculta.Kernel.Spatial.Internal.TriData@,Sculta.Kernel.Spatial.Internal.TriData@,Sculta.Primitives.Math.Vec3@,Sculta.Primitives.Math.Vec3@)">
+            <summary>
+            Minimum squared distance between two 3D triangles: six vertex-triangle
+            pairs, nine edge-edge pairs, and interior segment intersections.
+            </summary>
+        </member>
+        <member name="M:Sculta.Kernel.Spatial.Internal.TrianglePrimitives.TrianglesIntersect(Sculta.Kernel.Spatial.Internal.TriData@,Sculta.Kernel.Spatial.Internal.TriData@,Sculta.Primitives.Math.Vec3@)">
+            <summary>
+            Robust segment-against-triangle intersection test using Möller–Trumbore
+            on all six triangle edges.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Spatial.ISpatialQueryService">
+            <summary>Clearance, cross-section, kinematic sweep, and assembly-contact queries.</summary>
+        </member>
+        <member name="T:Sculta.Kernel.Spatial.SpatialQueryService">
+            <summary>
+            Deterministic spatial queries over immutable meshes. BVHs are rebuilt per
+            request so callers never observe mutable caches.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Topology.BoxFrame">
+            <summary>Closed solid frame along the 12 edges of an axis-aligned box with per-quad source panel index.</summary>
+        </member>
+        <member name="M:Sculta.Kernel.Topology.BoxFrame.#ctor(Sculta.Primitives.Topology.PolyMesh,System.Collections.Immutable.ImmutableArray{System.Int32})">
+            <summary>Closed solid frame along the 12 edges of an axis-aligned box with per-quad source panel index.</summary>
+        </member>
+        <member name="T:Sculta.Kernel.Topology.SharpBoxGrid">
+            <summary>Surface quad grid for an axis-aligned rectangular box with per-quad source panel index.</summary>
+        </member>
+        <member name="M:Sculta.Kernel.Topology.SharpBoxGrid.#ctor(Sculta.Primitives.Topology.PolyMesh,System.Collections.Immutable.ImmutableArray{System.Int32})">
+            <summary>Surface quad grid for an axis-aligned rectangular box with per-quad source panel index.</summary>
+        </member>
+        <member name="T:Sculta.Kernel.Topology.BoxGridBuilder">
+            <summary>
+            Axis-aligned box topology helpers: solid edge frames and sharp box quad grids
+            (upstream <c>box_grid.rs</c>).
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Topology.EdgeFanSplit">
+            <summary>Output of <see cref="M:Sculta.Kernel.Topology.EdgeFanSplitter.Split(Sculta.Primitives.Topology.PolyMesh,System.ReadOnlySpan{System.ValueTuple{System.Int32,System.Int32}})"/>.</summary>
+        </member>
+        <member name="M:Sculta.Kernel.Topology.EdgeFanSplit.#ctor(Sculta.Primitives.Topology.PolyMesh,System.Collections.Immutable.ImmutableArray{System.Int32})">
+            <summary>Output of <see cref="M:Sculta.Kernel.Topology.EdgeFanSplitter.Split(Sculta.Primitives.Topology.PolyMesh,System.ReadOnlySpan{System.ValueTuple{System.Int32,System.Int32}})"/>.</summary>
+        </member>
+        <member name="T:Sculta.Kernel.Topology.EdgeFanSplitter">
+            <summary>
+            Cuts a closed surface open along chosen edges by duplicating vertices (upstream <c>edge_split.rs</c>).
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Topology.QuadRingCut">
+            <summary>Result of <see cref="M:Sculta.Kernel.Topology.QuadRingCutter.Cut(Sculta.Primitives.Topology.PolyMesh,System.Int32,System.Int32,System.ReadOnlySpan{System.Double},System.UInt32)"/>.</summary>
+        </member>
+        <member name="M:Sculta.Kernel.Topology.QuadRingCut.#ctor(Sculta.Primitives.Topology.PolyMesh,System.Collections.Immutable.ImmutableArray{System.Int32},System.Collections.Immutable.ImmutableArray{System.ValueTuple{System.Int32,System.Int32}})">
+            <summary>Result of <see cref="M:Sculta.Kernel.Topology.QuadRingCutter.Cut(Sculta.Primitives.Topology.PolyMesh,System.Int32,System.Int32,System.ReadOnlySpan{System.Double},System.UInt32)"/>.</summary>
+        </member>
+        <member name="T:Sculta.Kernel.Topology.QuadRingCutter">
+            <summary>
+            Directed quad-ring loop cuts with face ancestry and per-corner attribute interpolation
+            (upstream <c>quad_ring.rs</c>).
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Topology.InfluenceDistance">
+            <summary>Distance metric used by <see cref="M:Sculta.Kernel.Topology.SoftInfluence.ComputeWeights(Sculta.Primitives.Topology.PolyMesh,System.ReadOnlySpan{System.Int32},System.Double,Sculta.Kernel.Topology.InfluenceDistance)"/>.</summary>
+        </member>
+        <member name="F:Sculta.Kernel.Topology.InfluenceDistance.Edges">
+            <summary>Shortest path distance along polygon edges (weighted by Euclidean edge length).</summary>
+        </member>
+        <member name="F:Sculta.Kernel.Topology.InfluenceDistance.Volume">
+            <summary>Direct 3D Euclidean distance through space.</summary>
+        </member>
+        <member name="T:Sculta.Kernel.Topology.SoftInfluence">
+            <summary>
+            Non-mutating soft-selection smoothstep proximity weights for proportional mesh editing
+            (upstream <c>influence.rs</c>).
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Topology.WindingComponent">
+            <summary>One edge-connected polygon component produced by <see cref="T:Sculta.Kernel.Topology.WindingPlanner"/>.</summary>
+        </member>
+        <member name="M:Sculta.Kernel.Topology.WindingComponent.#ctor(System.Collections.Immutable.ImmutableArray{System.Int32},System.Boolean)">
+            <summary>One edge-connected polygon component produced by <see cref="T:Sculta.Kernel.Topology.WindingPlanner"/>.</summary>
+        </member>
+        <member name="T:Sculta.Kernel.Topology.WindingPlan">
+            <summary>Relative face-flip plan and edge-connected component breakdown for indexed polygon loops.</summary>
+        </member>
+        <member name="M:Sculta.Kernel.Topology.WindingPlan.#ctor(System.Collections.Immutable.ImmutableArray{System.Boolean},System.Collections.Immutable.ImmutableArray{Sculta.Kernel.Topology.WindingComponent})">
+            <summary>Relative face-flip plan and edge-connected component breakdown for indexed polygon loops.</summary>
+        </member>
+        <member name="T:Sculta.Kernel.Topology.WindingPlanner">
+            <summary>
+            Read-only boundary and relative winding analysis for indexed polygon loops (upstream <c>boundary.rs</c>).
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Uv.Internal.LscmUvUnwrapper">
+            <summary>
+            Full LSCM UV pipeline: dihedral chart segmentation, exact planar projection
+            or CSR Jacobi-PCG LSCM, rotating-calipers box alignment, concave/strip
+            bisection, and multi-heuristic MaxRects atlas packing.
+            </summary>
+        </member>
+        <member name="M:Sculta.Kernel.Uv.Internal.LscmUvUnwrapper.TrySolveSparseLscm(Sculta.Primitives.Topology.PolyMesh,System.Int32[],System.Int32[][],System.Collections.Generic.List{System.Int32},System.ValueTuple{System.Double,System.Double}[])">
+            <summary>
+            Least Squares Conformal Maps (Levy et al. 2002) solved via CSR
+            Jacobi-Preconditioned Conjugate Gradient. Pins the two furthest chart
+            boundary vertices to (0, 0) and (1, 0) and solves the SPD normal
+            equations A^T A x = A^T b.
+            </summary>
+        </member>
+        <member name="M:Sculta.Kernel.Uv.Internal.LscmUvUnwrapper.AlignChartRotatingCalipers(Sculta.Kernel.Uv.Internal.LscmUvUnwrapper.Chart)">
+            <summary>
+            Computes the exact 2D convex hull (Andrew's monotone chain) and rotates the
+            chart to its minimum-area oriented bounding box via rotating calipers,
+            translating the min corner to (0, 0).
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Uv.Internal.QemDecimator">
+            <summary>
+            Garland-Heckbert quadric-error decimation with exact Cramer optimal
+            placement, the Edelsbrunner link condition, a tetrahedron guard, and
+            triangle normal-flip rejection.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Uv.IUvAndDecimationService">
+            <summary>
+            LSCM UV unwrapping with atlas packing, and topology-preserving QEM
+            decimation.
+            </summary>
+        </member>
+        <member name="M:Sculta.Kernel.Uv.IUvAndDecimationService.Decimate(Sculta.Primitives.Topology.PolyMesh,System.Double,System.Nullable{System.Int32},System.UInt32)">
+            <summary>
+            Topology-preserving Garland-Heckbert QEM mesh decimation enforcing the exact
+            Edelsbrunner Link-Condition (including 4-triangle tetrahedron preservation).
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Uv.UvAndDecimationService">
+            <summary>Public facade over the LSCM unwrapper and QEM decimator workers.</summary>
+        </member>
+        <member name="T:Sculta.Kernel.Uv.UvStats">
+            <summary>
+            Result metrics for one LSCM unwrap and atlas packing pass. Field names are
+            the stable JSON wire contract.
+            </summary>
+        </member>
+        <member name="M:Sculta.Kernel.Uv.UvStats.#ctor(System.Int32,System.Double,System.Double,System.Double,System.Int32,System.Double)">
+            <summary>
+            Result metrics for one LSCM unwrap and atlas packing pass. Field names are
+            the stable JSON wire contract.
+            </summary>
+        </member>
+        <member name="T:Sculta.Kernel.Uv.UvUnwrapResult">
+            <summary>Unwrapped mesh, its atlas statistics, and the selected policy arm.</summary>
+        </member>
+        <member name="M:Sculta.Kernel.Uv.UvUnwrapResult.#ctor(Sculta.Primitives.Topology.PolyMesh,Sculta.Kernel.Uv.UvStats,System.Int32)">
+            <summary>Unwrapped mesh, its atlas statistics, and the selected policy arm.</summary>
+        </member>
+    </members>
+</doc>

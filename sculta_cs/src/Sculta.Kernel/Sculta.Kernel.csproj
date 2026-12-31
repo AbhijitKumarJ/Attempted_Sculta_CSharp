@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Sculta.Kernel</RootNamespace>
+    <AssemblyName>Sculta.Kernel</AssemblyName>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!--
+      CS1591: documentation is generated only for the public facades; internal
+              workers are intentionally undocumented at the XML level.
+      CA1716: the Phase 2C contract fixes the namespace as Sculta.Kernel.Boolean;
+              the identifier is a keyword only in VB, and C# consumers qualify it
+              with the full namespace.
+    -->
+    <NoWarn>$(NoWarn);CS1591;CA1716</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Sculta.Primitives\Sculta.Primitives.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Sculta.Kernel.Tests" />
+  </ItemGroup>
+</Project>

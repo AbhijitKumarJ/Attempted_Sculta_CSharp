@@ -1,0 +1,72 @@
+units("mm")
+
+# Parametric Modern Dining Chair (Z-up, millimeters)
+seat_w = 460          # [400..540, step=10] mm: Seat width (X)
+seat_d = 440          # [380..500, step=10] mm: Seat depth (Y)
+seat_frame_h = 430    # [400..470, step=5] mm: Wood seat top height (Z)
+seat_t = 30           # [22..45, step=2] mm: Seat slab thickness
+leg_w = 38            # [30..50, step=2] mm: Square leg width
+foot_h = 14           # [8..24, step=2] mm: Brass glide height
+inset_x = 22          # [12..40, step=2] mm: Leg inset from side edges
+inset_y = 22          # [12..40, step=2] mm: Leg inset from front/back edges
+
+lx = seat_w / 2 - inset_x - leg_w / 2
+ly = seat_d / 2 - inset_y - leg_w / 2
+leg_h = seat_frame_h - seat_t - foot_h
+
+def make_leg(x, y) = box(leg_w, leg_w, leg_h, z0=foot_h, at=(x, y, 0)) | bevel(vertical, 4, segs=2) | mat("oak", color=(0.58, 0.42, 0.25), metallic=0.0, roughness=0.50)
+def make_foot(x, y) = cyl(17, foot_h, segs=32, z0=0, at=(x, y, 0)) | mat("brushed_brass", color=(0.82, 0.66, 0.28), metallic=0.90, roughness=0.26)
+
+# Contoured wood seat slab
+seat = box(seat_w, seat_d, seat_t, z0=seat_frame_h - seat_t)
+  | bevel(vertical, 18, segs=3)
+  | mat("walnut", color=(0.38, 0.24, 0.14), metallic=0.0, roughness=0.42)
+
+# Four beveled oak legs and brushed brass glides
+leg_fl = make_leg(-lx, -ly)
+leg_fr = make_leg(lx, -ly)
+leg_bl = make_leg(-lx, ly)
+leg_br = make_leg(lx, ly)
+
+foot_fl = make_foot(-lx, -ly)
+foot_fr = make_foot(lx, -ly)
+foot_bl = make_foot(-lx, ly)
+foot_br = make_foot(lx, ly)
+
+# Stretchers connecting the four legs (flush, zero overlap)
+str_z0 = 140
+str_h = 26
+str_t = 22
+str_len_x = 2 * lx - leg_w
+str_len_y = 2 * ly - leg_w
+
+stretcher_l = box(str_t, str_len_y, str_h, z0=str_z0, at=(-lx, 0, 0)) | mat("oak", color=(0.58, 0.42, 0.25), metallic=0.0, roughness=0.50)
+stretcher_r = box(str_t, str_len_y, str_h, z0=str_z0, at=(lx, 0, 0)) | mat("oak", color=(0.58, 0.42, 0.25), metallic=0.0, roughness=0.50)
+stretcher_f = box(str_len_x, str_t, str_h, z0=str_z0, at=(0, -ly, 0)) | mat("oak", color=(0.58, 0.42, 0.25), metallic=0.0, roughness=0.50)
+stretcher_b = box(str_len_x, str_t, str_h, z0=str_z0, at=(0, ly, 0)) | mat("oak", color=(0.58, 0.42, 0.25), metallic=0.0, roughness=0.50)
+
+# Backrest assembly (+Y is back, total chair height 860 mm)
+back_h = 430
+stile_d = 34
+rail_len = 2 * lx - leg_w
+low_z0 = 530
+low_h = 36
+top_z0 = 776
+top_h = 68
+slat_h = top_z0 - (low_z0 + low_h)
+
+stile_l = box(leg_w, stile_d, back_h, z0=seat_frame_h, at=(-lx, ly, 0)) | bevel(vertical, 4, segs=2) | mat("oak", color=(0.58, 0.42, 0.25), metallic=0.0, roughness=0.50)
+stile_r = box(leg_w, stile_d, back_h, z0=seat_frame_h, at=(lx, ly, 0)) | bevel(vertical, 4, segs=2) | mat("oak", color=(0.58, 0.42, 0.25), metallic=0.0, roughness=0.50)
+
+back_top = box(rail_len, 24, top_h, z0=top_z0, at=(0, ly, 0)) | mat("walnut", color=(0.38, 0.24, 0.14), metallic=0.0, roughness=0.42)
+back_low = box(rail_len, 22, low_h, z0=low_z0, at=(0, ly, 0)) | mat("oak", color=(0.58, 0.42, 0.25), metallic=0.0, roughness=0.50)
+
+slat_l = box(42, 14, slat_h, z0=low_z0 + low_h, at=(-86, ly, 0)) | mat("walnut", color=(0.38, 0.24, 0.14), metallic=0.0, roughness=0.42)
+slat_c = box(42, 14, slat_h, z0=low_z0 + low_h, at=(0, ly, 0)) | mat("walnut", color=(0.38, 0.24, 0.14), metallic=0.0, roughness=0.42)
+slat_r = box(42, 14, slat_h, z0=low_z0 + low_h, at=(86, ly, 0)) | mat("walnut", color=(0.38, 0.24, 0.14), metallic=0.0, roughness=0.42)
+
+# Upholstered seat cushion resting flush on the walnut seat (finished height 460 mm, 4 mm clearance to rear stiles)
+cushion_t = 30
+cushion = box(416, 360, cushion_t, z0=seat_frame_h, at=(0, -22, 0))
+  | bevel(vertical, 16, segs=3)
+  | mat("linen", color=(0.82, 0.78, 0.70), metallic=0.0, roughness=0.88)

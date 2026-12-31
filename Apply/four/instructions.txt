@@ -1,0 +1,60 @@
+Sculta 0.6.0 — Example Four: Full 3D House Plan (No Roof)
+===========================================================
+
+Output dir : . (Apply/four)
+Binary dir : ../publish (Apply/publish)
+Script     : house.sculta
+Units      : millimeters (Z-up)
+Footprint  : 10,000 x 8,000 mm (80 m^2)
+Wall height: 2,700 mm (200 mm exterior walls, 120 mm interior partitions)
+Foundation : 200 mm concrete slab + 50 mm finished room floor zones
+Parts      : 110 watertight manifold parts (110 analytic B-Rep solids in STEP)
+Lint       : 0 warnings, 0 intersections, 0 thin-wall advisories (--strict --no-nudges --critique)
+Eval time  : ~7.5 - 9.0 ms
+
+Room Layout
+-----------
+1. Open-Plan Living / Dining / Kitchen (West, X in [-4800..800], Y in [-3800..3800])
+   - Living room: area rug, 3-seater blue linen sofa, walnut coffee table, TV credenza + mounted TV
+   - Kitchen: L-shaped sage cabinets + granite countertops, steel sink, brushed-steel fridge, island
+   - Dining: walnut table + 4 oak chairs
+   - Front entry door (South wall, ajar leaf) + living & kitchen windows
+2. Primary Bedroom (North-East, X in [920..4800], Y in [660..3800])
+   - Queen bed, headboard, pillows, terracotta throw, 2 nightstands, tall wardrobe, north window
+3. Bathroom (Middle-East, X in [920..4800], Y in [-1060..540])
+   - Tile floor, hollowed porcelain bathtub (CSG cut), vanity + top, toilet, high east window
+4. Bedroom 2 / Study (South-East, X in [920..4800], Y in [-3800..-1180])
+   - Bed, headboard, pillow, olive throw, oak study desk (clearing ajar door), dresser, south window
+
+Sculta-Pipe 0.6.0 Verification Contracts
+----------------------------------------
+  assert volume(foundation) > 15000000000, "foundation slab volume invalid"
+  assert volume(sofa_base) > 0 and volume(bed1_matt) > 0, "furniture missing"
+  assert size_x(foundation) == 10000 and size_y(foundation) == 8000, "house footprint mismatch"
+
+Commands Used (run from Apply/four)
+-----------------------------------
+../publish/sculta eval --strict --no-nudges --critique --scene \
+  --out house.glb \
+  --render house_preview.png \
+  --view quad --size 1024 \
+  --draw house_blueprint.svg \
+  house.sculta
+
+../publish/sculta eval --strict --no-nudges --scene \
+  --out house.step \
+  --render house_iso.png \
+  --view iso --size 1024 \
+  house.sculta
+
+../publish/sculta eval --strict --no-nudges --scene \
+  --out house.3mf \
+  --render house_top.png \
+  --view top --size 1024 \
+  house.sculta
+
+../publish/sculta convert house.glb house.obj
+
+../publish/sculta convert house.glb house.ply
+
+../publish/sculta-cad inspect-step house.step

@@ -1,0 +1,4 @@
+tee = cyl(0.6, 3.0, segs=32)
+  | union(cyl(0.45, 1.8, segs=28) | rot(0, 90, 0) | move(0.9, 0, 0))
+  | cut(cyl(0.42, 3.4, segs=28))
+  | cut(cyl(0.30, 2.2, segs=24) | rot(0, 90, 0) | move(1.0, 0, 0))

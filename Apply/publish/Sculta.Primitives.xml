@@ -1,0 +1,684 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Sculta.Primitives</name>
+    </assembly>
+    <members>
+        <member name="T:Sculta.Primitives.Analytic.SurfaceRef">
+            <summary>
+            Reference from a <see cref="T:Sculta.Primitives.Topology.Face"/> to an
+            <see cref="T:Sculta.Primitives.Analytic.AnalyticSurface"/> entry on its owning mesh.
+            </summary>
+        </member>
+        <member name="M:Sculta.Primitives.Analytic.SurfaceRef.#ctor(System.UInt32,System.Boolean)">
+            <summary>
+            Reference from a <see cref="T:Sculta.Primitives.Topology.Face"/> to an
+            <see cref="T:Sculta.Primitives.Analytic.AnalyticSurface"/> entry on its owning mesh.
+            </summary>
+        </member>
+        <member name="T:Sculta.Primitives.Analytic.AnalyticSurface">
+            <summary>
+            Exact implicit/parametric surface primitive aligned with ISO 10303-21 (STEP
+            AP214). Port of <c>sculta-core/src/analytic.rs</c>.
+            </summary>
+        </member>
+        <member name="M:Sculta.Primitives.Analytic.AnalyticSurface.#ctor(Sculta.Primitives.Analytic.AnalyticSurfaceKind,Sculta.Primitives.Math.Vec3,Sculta.Primitives.Math.Vec3,Sculta.Primitives.Math.Vec3,System.Double,System.Double)">
+            <summary>
+            Exact implicit/parametric surface primitive aligned with ISO 10303-21 (STEP
+            AP214). Port of <c>sculta-core/src/analytic.rs</c>.
+            </summary>
+        </member>
+        <member name="F:Sculta.Primitives.Analytic.AnalyticSurface.MinAnalyticCurvedSegs">
+            <summary>
+            Minimum radial segment count for a revolved/cylindrical primitive to be
+            tagged as a curved analytic quadric.
+            </summary>
+        </member>
+        <member name="P:Sculta.Primitives.Analytic.AnalyticSurface.BaseRadius">
+            <summary>For <see cref="F:Sculta.Primitives.Analytic.AnalyticSurfaceKind.Cone"/>, stores base radius.</summary>
+        </member>
+        <member name="P:Sculta.Primitives.Analytic.AnalyticSurface.SemiAngle">
+            <summary>For <see cref="F:Sculta.Primitives.Analytic.AnalyticSurfaceKind.Cone"/>, stores semi-angle in radians.</summary>
+        </member>
+        <member name="P:Sculta.Primitives.Analytic.AnalyticSurface.MajorRadius">
+            <summary>For <see cref="F:Sculta.Primitives.Analytic.AnalyticSurfaceKind.Torus"/>, stores major radius.</summary>
+        </member>
+        <member name="P:Sculta.Primitives.Analytic.AnalyticSurface.MinorRadius">
+            <summary>For <see cref="F:Sculta.Primitives.Analytic.AnalyticSurfaceKind.Torus"/>, stores minor radius.</summary>
+        </member>
+        <member name="M:Sculta.Primitives.Analytic.AnalyticSurface.OrthoRefDir(Sculta.Primitives.Math.Vec3,System.Nullable{Sculta.Primitives.Math.Vec3})">
+            <summary>Deterministic unit vector orthogonal to unit <paramref name="axis"/>.</summary>
+        </member>
+        <member name="M:Sculta.Primitives.Analytic.AnalyticSurface.Transformed(Sculta.Primitives.Math.Transform3D@)">
+            <summary>
+            Transforms this surface by an affine transform; returns <c>null</c> when
+            a non-uniform scale or shear turns a circular quadric into an
+            unsupported surface so callers can demote just those faces to facets.
+            </summary>
+        </member>
+        <member name="T:Sculta.Primitives.Analytic.AnalyticSolvers">
+            <summary>
+            Newton-Raphson and Levenberg-Marquardt solvers for lifting polyhedral
+            corners and edges onto exact analytic surface intersections.
+            </summary>
+        </member>
+        <member name="T:Sculta.Primitives.Diagnostics.BooleanApproximation">
+            <summary>
+            Stable machine-readable marker for a Boolean that succeeded only after the
+            tool was shifted. Mirrors the upstream Rust <c>BOOLEAN_APPROXIMATE_CODE</c>.
+            The displacement is not an error bound: output error can be larger and
+            contact or topology may change.
+            </summary>
+        </member>
+        <member name="F:Sculta.Primitives.Diagnostics.BooleanApproximation.Tag">
+            <summary>Face tag used to carry the scene-history flag through operations.</summary>
+        </member>
+        <member name="M:Sculta.Primitives.Diagnostics.MeshFeatures.Summary(System.String,Sculta.Primitives.Units.LengthUnit)">
+            <summary>Compact, deterministic CAD-fact summary used by inspect/features().</summary>
+        </member>
+        <member name="M:Sculta.Primitives.Diagnostics.LintProfiles.ForProfile(Sculta.Primitives.Diagnostics.LintProfile)">
+            <summary>Exact upstream 0.4.7 thresholds for each profile.</summary>
+        </member>
+        <member name="T:Sculta.Primitives.Diagnostics.MeshInvariants">
+            <summary>
+            Topological and geometric health report. Field names are the stable wire
+            contract shared by CLI, MCP, HTTP, and WASM surfaces.
+            </summary>
+        </member>
+        <member name="M:Sculta.Primitives.Diagnostics.MeshInvariants.#ctor(System.Int32,System.Int32,System.Int32,System.Int32,System.Boolean,System.Int32,System.Int32,System.Int32,System.Int32,System.Boolean,System.Int32,System.Int32,System.Int32,System.Double,System.Double,System.Double,System.Double[],System.Double[],System.Double[],System.Collections.Generic.SortedDictionary{System.String,System.Int32},System.Int32)">
+            <summary>
+            Topological and geometric health report. Field names are the stable wire
+            contract shared by CLI, MCP, HTTP, and WASM surfaces.
+            </summary>
+        </member>
+        <member name="T:Sculta.Primitives.Diagnostics.AnalyticClearanceReport">
+            <summary>Opt-in coaxial analytic clearance report.</summary>
+        </member>
+        <member name="M:Sculta.Primitives.Diagnostics.AnalyticClearanceReport.#ctor(Sculta.Primitives.Diagnostics.ClearanceSource,System.Double,System.Boolean,System.Boolean,System.Nullable{System.Double},System.Nullable{System.Double},System.Nullable{System.Double},System.Nullable{System.Double},Sculta.Primitives.Math.Vec3,Sculta.Primitives.Math.Vec3,Sculta.Primitives.Math.Vec3)">
+            <summary>Opt-in coaxial analytic clearance report.</summary>
+        </member>
+        <member name="T:Sculta.Primitives.Diagnostics.SweepClearanceReport">
+            <summary>Result of a stateless revolute (swing) or prismatic (slide) clearance sweep.</summary>
+        </member>
+        <member name="M:Sculta.Primitives.Diagnostics.SweepClearanceReport.#ctor(System.Double,System.Boolean,System.Double,Sculta.Primitives.Math.Vec3,System.Int32)">
+            <summary>Result of a stateless revolute (swing) or prismatic (slide) clearance sweep.</summary>
+        </member>
+        <member name="T:Sculta.Primitives.Diagnostics.RepairOptions">
+            <summary>Configuration for topology-preserving mesh healing and repair.</summary>
+        </member>
+        <member name="M:Sculta.Primitives.Diagnostics.RepairOptions.#ctor(System.Double,System.Boolean,System.Boolean)">
+            <summary>Configuration for topology-preserving mesh healing and repair.</summary>
+        </member>
+        <member name="T:Sculta.Primitives.Diagnostics.RepairReport">
+            <summary>Structured summary of repairs performed on a mesh.</summary>
+        </member>
+        <member name="M:Sculta.Primitives.Diagnostics.RepairReport.#ctor(System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Boolean,System.Boolean,System.Int32,System.Int32,System.Int32,System.Int32)">
+            <summary>Structured summary of repairs performed on a mesh.</summary>
+        </member>
+        <member name="T:Sculta.Primitives.Materials.ColorRgb">
+            <summary>Display-space sRGB color in [0, 1].</summary>
+        </member>
+        <member name="M:Sculta.Primitives.Materials.ColorRgb.#ctor(System.Single,System.Single,System.Single)">
+            <summary>Display-space sRGB color in [0, 1].</summary>
+        </member>
+        <member name="T:Sculta.Primitives.Materials.ColorRgba">
+            <summary>Display-space sRGB color plus linear alpha in [0, 1].</summary>
+        </member>
+        <member name="M:Sculta.Primitives.Materials.ColorRgba.#ctor(System.Single,System.Single,System.Single,System.Single)">
+            <summary>Display-space sRGB color plus linear alpha in [0, 1].</summary>
+        </member>
+        <member name="M:Sculta.Primitives.Materials.ColorSpaceMath.SrgbToLinear(System.Single)">
+            <summary>IEC 61966-2-1 exact sRGB to linear transfer function.</summary>
+        </member>
+        <member name="M:Sculta.Primitives.Materials.ColorSpaceMath.LinearToSrgb(System.Single)">
+            <summary>IEC 61966-2-1 exact linear to sRGB transfer function.</summary>
+        </member>
+        <member name="T:Sculta.Primitives.Materials.MaterialDescriptor">
+            <summary>
+            Immutable PBR material. Colors are display sRGB; exporters convert to linear
+            via <see cref="T:Sculta.Primitives.Materials.ColorSpaceMath"/> where the target format requires it.
+            </summary>
+        </member>
+        <member name="P:Sculta.Primitives.Materials.MaterialDescriptor.Color">
+            <summary>Display sRGB [R, G, B] plus linear alpha in [0, 1].</summary>
+        </member>
+        <member name="P:Sculta.Primitives.Materials.MaterialDescriptor.Emissive">
+            <summary>Display sRGB emissive color in [0, 1]; all-zero means non-emissive.</summary>
+        </member>
+        <member name="P:Sculta.Primitives.Materials.MaterialDescriptor.BaseColorTexture">
+            <summary>Optional glTF <c>baseColorTexture</c> sampled with <c>TEXCOORD_0</c>.</summary>
+        </member>
+        <member name="P:Sculta.Primitives.Materials.MaterialDescriptor.EmissiveTexture">
+            <summary>Optional glTF <c>emissiveTexture</c> sampled with <c>TEXCOORD_0</c>.</summary>
+        </member>
+        <member name="T:Sculta.Primitives.Materials.TextureDescriptor">
+            <summary>
+            Embedded glTF 2.0 texture image kept as encoded PNG or JPEG bytes (never decoded),
+            with optional sampler state (<c>0</c> means unset). Value-equated so material
+            deduplication works deterministically.
+            Port of <c>sculta-core/src/mesh.rs::Texture</c>.
+            </summary>
+        </member>
+        <member name="P:Sculta.Primitives.Materials.TextureDescriptor.MimeType">
+            <summary><c>image/png</c> or <c>image/jpeg</c>, the two formats allowed by glTF 2.0 core.</summary>
+        </member>
+        <member name="T:Sculta.Primitives.Math.Aabb">
+            <summary>
+            Axis-aligned bounding box. <see cref="P:Sculta.Primitives.Math.Aabb.Empty"/> is the identity for
+            <see cref="M:Sculta.Primitives.Math.Aabb.Include(Sculta.Primitives.Math.Vec3)"/> and <see cref="M:Sculta.Primitives.Math.Aabb.Union(Sculta.Primitives.Math.Aabb)"/>.
+            </summary>
+        </member>
+        <member name="M:Sculta.Primitives.Math.Aabb.#ctor(Sculta.Primitives.Math.Vec3,Sculta.Primitives.Math.Vec3)">
+            <summary>
+            Axis-aligned bounding box. <see cref="P:Sculta.Primitives.Math.Aabb.Empty"/> is the identity for
+            <see cref="M:Sculta.Primitives.Math.Aabb.Include(Sculta.Primitives.Math.Vec3)"/> and <see cref="M:Sculta.Primitives.Math.Aabb.Union(Sculta.Primitives.Math.Aabb)"/>.
+            </summary>
+        </member>
+        <member name="T:Sculta.Primitives.Math.Axis">
+            <summary>Principal coordinate axis of the right-handed, Z-up world frame.</summary>
+        </member>
+        <member name="T:Sculta.Primitives.Math.Pt2">
+            <summary>
+            Immutable double-precision 2D point used by planar sketches, offsets, and 2D booleans.
+            </summary>
+        </member>
+        <member name="M:Sculta.Primitives.Math.Pt2.#ctor(System.Double,System.Double)">
+            <summary>
+            Immutable double-precision 2D point used by planar sketches, offsets, and 2D booleans.
+            </summary>
+        </member>
+        <member name="T:Sculta.Primitives.Math.Transform3D">
+            <summary>
+            Immutable double-precision affine 3x4 transform (3x3 linear matrix + translation).
+            Matches Sculta's right-handed, Z-up coordinate conventions.
+            </summary>
+        </member>
+        <member name="M:Sculta.Primitives.Math.Transform3D.#ctor(System.Double,System.Double,System.Double,System.Double,System.Double,System.Double,System.Double,System.Double,System.Double,Sculta.Primitives.Math.Vec3)">
+            <summary>
+            Immutable double-precision affine 3x4 transform (3x3 linear matrix + translation).
+            Matches Sculta's right-handed, Z-up coordinate conventions.
+            </summary>
+        </member>
+        <member name="M:Sculta.Primitives.Math.Transform3D.Compose(Sculta.Primitives.Math.Transform3D,Sculta.Primitives.Math.Transform3D)">
+            <summary>
+            Returns <paramref name="outer"/> ∘ <paramref name="inner"/>: the result applies
+            <paramref name="inner"/> first, then <paramref name="outer"/>.
+            </summary>
+        </member>
+        <member name="T:Sculta.Primitives.Math.Vec3">
+            <summary>
+            Immutable double-precision 3D vector used for all kernel geometry.
+            </summary>
+        </member>
+        <member name="M:Sculta.Primitives.Math.Vec3.#ctor(System.Double,System.Double,System.Double)">
+            <summary>
+            Immutable double-precision 3D vector used for all kernel geometry.
+            </summary>
+        </member>
+        <member name="M:Sculta.Primitives.Math.Vec3.ScaledNormal(Sculta.Primitives.Math.Vec3)">
+            <summary>
+            Transform a surface normal by the inverse-transpose of a diagonal scale <paramref name="scale"/>
+            and renormalize. Near-zero scale components (<c>|s_i| &lt;= 1e-12</c>) leave that component unchanged;
+            if the resulting vector is near-zero, returns <c>this</c>.
+            </summary>
+        </member>
+        <member name="T:Sculta.Primitives.Rendering.TangentKind">
+            <summary>How glTF tangent data should be synthesised for a part.</summary>
+        </member>
+        <member name="T:Sculta.Primitives.Rendering.TangentMode">
+            <summary>
+            Immutable tangent-generation directive. Mikk uses corner UV derivatives;
+            Radial derives tangents from a revolution axis and origin.
+            </summary>
+        </member>
+        <member name="M:Sculta.Primitives.Rendering.TangentMode.#ctor(Sculta.Primitives.Rendering.TangentKind,Sculta.Primitives.Math.Vec3,Sculta.Primitives.Math.Vec3)">
+            <summary>
+            Immutable tangent-generation directive. Mikk uses corner UV derivatives;
+            Radial derives tangents from a revolution axis and origin.
+            </summary>
+        </member>
+        <member name="T:Sculta.Primitives.Rendering.PivotKind">
+            <summary>Which point becomes the local origin when a part is exported.</summary>
+        </member>
+        <member name="T:Sculta.Primitives.Rendering.Pivot">
+            <summary>Immutable export pivot. A point pivot applies to exactly one part.</summary>
+        </member>
+        <member name="M:Sculta.Primitives.Rendering.Pivot.#ctor(Sculta.Primitives.Rendering.PivotKind,Sculta.Primitives.Math.Vec3)">
+            <summary>Immutable export pivot. A point pivot applies to exactly one part.</summary>
+        </member>
+        <member name="M:Sculta.Primitives.Rendering.Pivot.Resolve(Sculta.Primitives.Math.Aabb)">
+            <summary>Resolves this pivot to model-space coordinates for the given bounds.</summary>
+        </member>
+        <member name="T:Sculta.Primitives.Rendering.DecalAnchor">
+            <summary>A named decal placement frame attached to a part.</summary>
+        </member>
+        <member name="M:Sculta.Primitives.Rendering.DecalAnchor.#ctor(System.String,Sculta.Primitives.Math.Vec3,Sculta.Primitives.Math.Vec3,Sculta.Primitives.Math.Vec3,Sculta.Primitives.Math.Vec3)">
+            <summary>A named decal placement frame attached to a part.</summary>
+        </member>
+        <member name="P:Sculta.Primitives.Rendering.DecalAnchor.Right">
+            <summary>Right-handed tangent axis: up x normal.</summary>
+        </member>
+        <member name="T:Sculta.Primitives.Rendering.MeshRenderMeta">
+            <summary>Per-part rendering metadata; immutable and pointer-stable across snapshots.</summary>
+        </member>
+        <member name="M:Sculta.Primitives.Rendering.MeshRenderMeta.#ctor(Sculta.Primitives.Rendering.TangentMode,Sculta.Primitives.Rendering.Pivot,System.Collections.Immutable.ImmutableArray{Sculta.Primitives.Rendering.DecalAnchor})">
+            <summary>Per-part rendering metadata; immutable and pointer-stable across snapshots.</summary>
+        </member>
+        <member name="T:Sculta.Primitives.Rendering.VColorParams">
+            <summary>Parameters for baking display vertex colours onto face corners.</summary>
+        </member>
+        <member name="M:Sculta.Primitives.Rendering.VColorParams.#ctor(System.Nullable{Sculta.Primitives.Materials.ColorRgba},System.Nullable{Sculta.Primitives.Math.Vec3},System.Nullable{Sculta.Primitives.Math.Vec3},Sculta.Primitives.Math.Axis,System.Nullable{Sculta.Primitives.Math.Vec3},System.Nullable{Sculta.Primitives.Math.Vec3},System.Double,System.Int32,System.Double,Sculta.Primitives.Selectors.FaceSelector,System.Boolean)">
+            <summary>Parameters for baking display vertex colours onto face corners.</summary>
+        </member>
+        <member name="T:Sculta.Primitives.Selectors.EdgeSelector">
+            <summary>
+            Closed semantic edge selector. Resolution depends on half-edge adjacency,
+            dihedral angles, and face tags, never on edge indices.
+            </summary>
+        </member>
+        <member name="T:Sculta.Primitives.Selectors.EdgeSelector.Vertical">
+            <summary>Edges whose direction is parallel to world Z within tolerance.</summary>
+        </member>
+        <member name="T:Sculta.Primitives.Selectors.EdgeSelector.Horizontal">
+            <summary>Edges lying in a horizontal plane (perpendicular to world Z).</summary>
+        </member>
+        <member name="T:Sculta.Primitives.Selectors.EdgeSelector.TopRim">
+            <summary>Edges on the boundary between the top face and side faces.</summary>
+        </member>
+        <member name="T:Sculta.Primitives.Selectors.EdgeSelector.BottomRim">
+            <summary>Edges on the boundary between the bottom face and side faces.</summary>
+        </member>
+        <member name="T:Sculta.Primitives.Selectors.EdgeSelector.OuterRim">
+            <summary>Edges on the silhouette joining any cap face to a side face.</summary>
+        </member>
+        <member name="T:Sculta.Primitives.Selectors.EdgeSelector.Sharp">
+            <summary>Edges whose dihedral angle is at least <paramref name="MinDihedralDegrees"/>.</summary>
+        </member>
+        <member name="M:Sculta.Primitives.Selectors.EdgeSelector.Sharp.#ctor(System.Double)">
+            <summary>Edges whose dihedral angle is at least <paramref name="MinDihedralDegrees"/>.</summary>
+        </member>
+        <member name="T:Sculta.Primitives.Selectors.EdgeSelector.Boundary">
+            <summary>Edges incident to exactly one face.</summary>
+        </member>
+        <member name="T:Sculta.Primitives.Selectors.EdgeSelector.BetweenTags">
+            <summary>Edges shared by a face with <paramref name="FirstTag"/> and one with <paramref name="SecondTag"/>.</summary>
+        </member>
+        <member name="M:Sculta.Primitives.Selectors.EdgeSelector.BetweenTags.#ctor(System.String,System.String)">
+            <summary>Edges shared by a face with <paramref name="FirstTag"/> and one with <paramref name="SecondTag"/>.</summary>
+        </member>
+        <member name="T:Sculta.Primitives.Selectors.EdgeSelector.Seam">
+            <summary>Edges created by the most recent operation (one last-op face, one older face).</summary>
+        </member>
+        <member name="T:Sculta.Primitives.Selectors.EdgeSelector.OnFaces">
+            <summary>Edges incident to at least one face matching the inner selector.</summary>
+        </member>
+        <member name="M:Sculta.Primitives.Selectors.EdgeSelector.OnFaces.#ctor(Sculta.Primitives.Selectors.FaceSelector)">
+            <summary>Edges incident to at least one face matching the inner selector.</summary>
+        </member>
+        <member name="T:Sculta.Primitives.Selectors.EdgeSelector.Between">
+            <summary>Edges with one incident face matching <paramref name="First"/> and one matching <paramref name="Second"/>.</summary>
+        </member>
+        <member name="M:Sculta.Primitives.Selectors.EdgeSelector.Between.#ctor(Sculta.Primitives.Selectors.FaceSelector,Sculta.Primitives.Selectors.FaceSelector)">
+            <summary>Edges with one incident face matching <paramref name="First"/> and one matching <paramref name="Second"/>.</summary>
+        </member>
+        <member name="T:Sculta.Primitives.Selectors.FaceSelector">
+            <summary>
+            Closed semantic face selector. Variants resolve against mesh geometry,
+            lineage tags, and adjacency rather than stable integer face indices.
+            </summary>
+        </member>
+        <member name="T:Sculta.Primitives.Selectors.FaceSelector.All">
+            <summary>Every face.</summary>
+        </member>
+        <member name="T:Sculta.Primitives.Selectors.FaceSelector.Normal">
+            <summary>Faces whose normal is within <paramref name="ToleranceDegrees"/> of <paramref name="Direction"/>.</summary>
+        </member>
+        <member name="M:Sculta.Primitives.Selectors.FaceSelector.Normal.#ctor(Sculta.Primitives.Math.Vec3,System.Double)">
+            <summary>Faces whose normal is within <paramref name="ToleranceDegrees"/> of <paramref name="Direction"/>.</summary>
+        </member>
+        <member name="T:Sculta.Primitives.Serialization.PrimitivesJsonContext">
+            <summary>
+            Source-generated JSON metadata for every Layer 1 contract DTO. No reflection
+            serialization is used anywhere in product code.
+            </summary>
+        </member>
+        <member name="P:Sculta.Primitives.Serialization.PrimitivesJsonContext.Boolean">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:Sculta.Primitives.Serialization.PrimitivesJsonContext.BooleanArray">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:Sculta.Primitives.Serialization.PrimitivesJsonContext.Double">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:Sculta.Primitives.Serialization.PrimitivesJsonContext.NullableDouble">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:Sculta.Primitives.Serialization.PrimitivesJsonContext.DoubleArray">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:Sculta.Primitives.Serialization.PrimitivesJsonContext.AnalyticClearanceReport">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:Sculta.Primitives.Serialization.PrimitivesJsonContext.ClearanceReport">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:Sculta.Primitives.Serialization.PrimitivesJsonContext.ClearanceSource">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:Sculta.Primitives.Serialization.PrimitivesJsonContext.ContactKind">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:Sculta.Primitives.Serialization.PrimitivesJsonContext.CylindricalFeature">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:Sculta.Primitives.Serialization.PrimitivesJsonContext.LintFinding">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:Sculta.Primitives.Serialization.PrimitivesJsonContext.LintOptions">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:Sculta.Primitives.Serialization.PrimitivesJsonContext.LintReport">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:Sculta.Primitives.Serialization.PrimitivesJsonContext.LintSeverity">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:Sculta.Primitives.Serialization.PrimitivesJsonContext.MeshFeatures">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:Sculta.Primitives.Serialization.PrimitivesJsonContext.MeshInvariants">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:Sculta.Primitives.Serialization.PrimitivesJsonContext.PartContact">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:Sculta.Primitives.Serialization.PrimitivesJsonContext.PlanarRegion">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:Sculta.Primitives.Serialization.PrimitivesJsonContext.RepairOptions">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:Sculta.Primitives.Serialization.PrimitivesJsonContext.RepairReport">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:Sculta.Primitives.Serialization.PrimitivesJsonContext.SectionReport">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:Sculta.Primitives.Serialization.PrimitivesJsonContext.SweepClearanceReport">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:Sculta.Primitives.Serialization.PrimitivesJsonContext.WallThicknessReport">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:Sculta.Primitives.Serialization.PrimitivesJsonContext.Vec3">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:Sculta.Primitives.Serialization.PrimitivesJsonContext.IReadOnlyListCylindricalFeature">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:Sculta.Primitives.Serialization.PrimitivesJsonContext.IReadOnlyListPlanarRegion">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:Sculta.Primitives.Serialization.PrimitivesJsonContext.SortedDictionaryStringInt32">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:Sculta.Primitives.Serialization.PrimitivesJsonContext.ImmutableArrayLintFinding">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:Sculta.Primitives.Serialization.PrimitivesJsonContext.ImmutableArrayPartContact">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:Sculta.Primitives.Serialization.PrimitivesJsonContext.Int32">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:Sculta.Primitives.Serialization.PrimitivesJsonContext.String">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:Sculta.Primitives.Serialization.PrimitivesJsonContext.Default">
+            <summary>
+            The default <see cref="T:System.Text.Json.Serialization.JsonSerializerContext"/> associated with a default <see cref="T:System.Text.Json.JsonSerializerOptions"/> instance.
+            </summary>
+        </member>
+        <member name="P:Sculta.Primitives.Serialization.PrimitivesJsonContext.GeneratedSerializerOptions">
+            <summary>
+            The source-generated options associated with this context.
+            </summary>
+        </member>
+        <member name="M:Sculta.Primitives.Serialization.PrimitivesJsonContext.#ctor">
+            <inheritdoc/>
+        </member>
+        <member name="M:Sculta.Primitives.Serialization.PrimitivesJsonContext.#ctor(System.Text.Json.JsonSerializerOptions)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Sculta.Primitives.Serialization.PrimitivesJsonContext.GetTypeInfo(System.Type)">
+            <inheritdoc/>
+        </member>
+        <member name="T:Sculta.Primitives.Topology.EdgeKey">
+            <summary>
+            Bit-packed edge keys supporting zero-dictionary, sort-based manifoldness and
+            opposite-winding verification.
+            <para>
+            Undirected layout: <c>[lo: 32 bits][hi: 32 bits]</c>.<br/>
+            Directed layout: <c>[lo: 33 bits][hi: 32 bits][dir: 1 bit]</c>, so opposite
+            half-edges satisfy <c>(a ^ b) == 1</c>.
+            </para>
+            </summary>
+        </member>
+        <member name="T:Sculta.Primitives.Topology.InlineBuffer8`1">
+            <summary>
+            Stack-allocated 8-element buffer mirroring Rust's <c>SmallVec&lt;[T; 8]&gt;</c>
+            for zero-GC convex polygon clipping inside CSG boolean loops.
+            </summary>
+        </member>
+        <member name="T:Sculta.Primitives.Topology.Face">
+            <summary>
+            Immutable polygonal face. Vertex indices are ordered counter-clockwise when
+            viewed from outside the solid.
+            </summary>
+        </member>
+        <member name="M:Sculta.Primitives.Topology.Face.#ctor(System.Collections.Immutable.ImmutableArray{System.Int32},Sculta.Primitives.Topology.LineageId,System.UInt32,System.UInt16,System.Collections.Immutable.ImmutableArray{System.String},System.Collections.Immutable.ImmutableArray{Sculta.Primitives.Topology.UvCoord},System.Collections.Immutable.ImmutableArray{Sculta.Primitives.Materials.ColorRgba},System.Nullable{Sculta.Primitives.Analytic.SurfaceRef})">
+            <summary>
+            Immutable polygonal face. Vertex indices are ordered counter-clockwise when
+            viewed from outside the solid.
+            </summary>
+        </member>
+        <member name="P:Sculta.Primitives.Topology.Face.HasColors">
+            <summary>Per-corner display colours baked by <c>vcolor()</c>.</summary>
+        </member>
+        <member name="T:Sculta.Primitives.Topology.LineageId">
+            <summary>
+            Monotonic face identity that survives operations, so semantic references do
+            not depend on vertex or face indices.
+            </summary>
+        </member>
+        <member name="M:Sculta.Primitives.Topology.LineageId.#ctor(System.UInt64)">
+            <summary>
+            Monotonic face identity that survives operations, so semantic references do
+            not depend on vertex or face indices.
+            </summary>
+        </member>
+        <member name="T:Sculta.Primitives.Topology.MeshCertificate">
+            <summary>
+            Fingerprint-keyed proof cache. A certificate is valid only for the exact
+            geometry it was stamped on; any vertex or face-index change invalidates it.
+            Tags, op ids, materials and UVs intentionally do not affect the fingerprint.
+            </summary>
+        </member>
+        <member name="M:Sculta.Primitives.Topology.MeshCertificate.#ctor(System.UInt64,System.Boolean,System.Boolean)">
+            <summary>
+            Fingerprint-keyed proof cache. A certificate is valid only for the exact
+            geometry it was stamped on; any vertex or face-index change invalidates it.
+            Tags, op ids, materials and UVs intentionally do not affect the fingerprint.
+            </summary>
+        </member>
+        <member name="T:Sculta.Primitives.Topology.PlanarTriangleJoin">
+            <summary>
+            Policy for merging adjacent coplanar triangles into polygons when cleaning meshes.
+            </summary>
+        </member>
+        <member name="F:Sculta.Primitives.Topology.PlanarTriangleJoin.None">
+            <summary>Keep triangles separate.</summary>
+        </member>
+        <member name="F:Sculta.Primitives.Topology.PlanarTriangleJoin.Quads">
+            <summary>Merge pairs of coplanar triangles into convex quads where valid.</summary>
+        </member>
+        <member name="F:Sculta.Primitives.Topology.PlanarTriangleJoin.Polygons">
+            <summary>Merge arbitrary coplanar regions into convex n-gons.</summary>
+        </member>
+        <member name="T:Sculta.Primitives.Topology.PolyMesh">
+            <summary>
+            Immutable double-precision polyhedral B-Rep mesh, safe for O(1) Copy-on-Write
+            sharing across scene snapshots and concurrent read operations.
+            </summary>
+        </member>
+        <member name="F:Sculta.Primitives.Topology.PolyMesh.DefaultSmoothAngleDeg">
+            <summary>
+            Default auto-smooth dihedral threshold in degrees: keeps 45/60/90-degree
+            hard edges crisp while smoothing curved primitives.
+            </summary>
+        </member>
+        <member name="P:Sculta.Primitives.Topology.PolyMesh.BooleanApproximate">
+            <summary>True when the Boolean that produced this mesh shifted its tool.</summary>
+        </member>
+        <member name="P:Sculta.Primitives.Topology.PolyMesh.RenderMeta">
+            <summary>Immutable tangent, pivot and decal directives for exporters.</summary>
+        </member>
+        <member name="P:Sculta.Primitives.Topology.PolyMesh.Surfaces">
+            <summary>Optional exact analytic surfaces referenced by <see cref="P:Sculta.Primitives.Topology.Face.Surface"/>.</summary>
+        </member>
+        <member name="M:Sculta.Primitives.Topology.PolyMesh.WithBooleanApproximate">
+            <summary>O(1) immutable update: shares all buffers and bounds, only flips the flag.</summary>
+        </member>
+        <member name="P:Sculta.Primitives.Topology.PolyMesh.Bounds">
+            <summary>Bounds computed once at freeze time; reads are lock-free.</summary>
+        </member>
+        <member name="P:Sculta.Primitives.Topology.PolyMesh.GeometryFingerprint">
+            <summary>
+            Deterministic hash of vertex positions and face vertex indices, computed
+            on first use. A benign race may compute it twice; both results are equal.
+            </summary>
+        </member>
+        <member name="P:Sculta.Primitives.Topology.PolyMesh.Certificate">
+            <summary>Valid proof cache, or null when unknown/stale.</summary>
+        </member>
+        <member name="M:Sculta.Primitives.Topology.PolyMesh.WithCertificates(System.Boolean,System.Boolean)">
+            <summary>Returns a new immutable mesh carrying the given proof for this geometry.</summary>
+        </member>
+        <member name="M:Sculta.Primitives.Topology.PolyMesh.ComputeFaceArea(System.Int32)">
+            <summary>Area of an n-gon via the magnitude of its vector-area sum.</summary>
+        </member>
+        <member name="M:Sculta.Primitives.Topology.PolyMesh.TriangulateFace(System.Int32)">
+            <summary>Fan triangulation indices for a face, matching kernel area/volume accumulation.</summary>
+        </member>
+        <member name="T:Sculta.Primitives.Topology.PolyMeshBuilder">
+            <summary>
+            Controlled mutable builder that produces frozen, thread-safe <see cref="T:Sculta.Primitives.Topology.PolyMesh"/>
+            instances. A builder may be reused after <see cref="M:Sculta.Primitives.Topology.PolyMeshBuilder.Build"/>; built meshes never
+            observe later mutations.
+            </summary>
+        </member>
+        <member name="P:Sculta.Primitives.Topology.PolyMeshBuilder.RenderMeta">
+            <summary>Tangent, pivot and decal directives carried into the frozen mesh.</summary>
+        </member>
+        <member name="P:Sculta.Primitives.Topology.PolyMeshBuilder.Certificate">
+            <summary>Optional proof carried into the frozen mesh (invalidated by any geometry change).</summary>
+        </member>
+        <member name="M:Sculta.Primitives.Topology.PolyMeshBuilder.SetFaceMaterial(System.Int32,System.UInt16)">
+            <summary>
+            Reassigns the material palette index of an already-added face. Used by
+            post-processors that clone a mesh through <see cref="M:Sculta.Primitives.Topology.PolyMeshBuilder.FromMesh(Sculta.Primitives.Topology.PolyMesh)"/>.
+            </summary>
+        </member>
+        <member name="M:Sculta.Primitives.Topology.PolyMeshBuilder.SetFaceColors(System.Int32,System.Collections.Immutable.ImmutableArray{Sculta.Primitives.Materials.ColorRgba})">
+            <summary>Sets per-corner display colours of an already-added face.</summary>
+        </member>
+        <member name="M:Sculta.Primitives.Topology.PolyMeshBuilder.ReverseAllFaces">
+            <summary>
+            Reverses the winding of every face while preserving lineage and metadata.
+            Used by generators to normalize outward orientation without rebuilding.
+            </summary>
+        </member>
+        <member name="T:Sculta.Primitives.Topology.UvCoord">
+            <summary>
+            Lightweight single-precision texture coordinate pair stored per face corner.
+            </summary>
+        </member>
+        <member name="M:Sculta.Primitives.Topology.UvCoord.#ctor(System.Single,System.Single)">
+            <summary>
+            Lightweight single-precision texture coordinate pair stored per face corner.
+            </summary>
+        </member>
+        <member name="T:Sculta.Primitives.Units.LengthUnit">
+            <summary>Model length unit. Geometry is unitless internally; this declares the meaning of one model unit.</summary>
+        </member>
+        <member name="M:Sculta.Primitives.Units.LengthUnitExtensions.get_ThreeMfName(Sculta.Primitives.Units.LengthUnit)">
+            <inheritdoc cref="P:Sculta.Primitives.Units.LengthUnitExtensions.&lt;G&gt;$E6DDC5EBE40D6646F13C22C135E2B2BA.ThreeMfName"/>
+        </member>
+        <member name="P:Sculta.Primitives.Units.LengthUnitExtensions.&lt;G&gt;$E6DDC5EBE40D6646F13C22C135E2B2BA.ThreeMfName">
+            <summary>Value of the 3MF core-spec <c>model/@unit</c> attribute.</summary>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "sculta": {
+      "command": "../publish/sculta-mcp",
+      "args": [
+        "--root",
+        ".",
+        "--log",
+        "./session.jsonl"
+      ],
+      "env": {
+        "SCULTA_MCP_ROOT": "."
+      }
+    }
+  }
+}

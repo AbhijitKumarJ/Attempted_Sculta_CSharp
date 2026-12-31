@@ -1,0 +1,40 @@
+<Solution>
+  <Folder Name="/1. Core/">
+    <Project Path="src/Sculta.Primitives/Sculta.Primitives.csproj" />
+    <Project Path="src/Sculta.Kernel/Sculta.Kernel.csproj" />
+    <Project Path="src/Sculta.IO/Sculta.IO.csproj" />
+    <Project Path="src/Sculta.Application/Sculta.Application.csproj" />
+    <Project Path="src/Sculta.Language/Sculta.Language.csproj" />
+    <Project Path="src/Sculta.Cli/Sculta.Cli.csproj" />
+    <Project Path="src/Sculta.Mcp/Sculta.Mcp.csproj" />
+    <Project Path="src/Sculta.Server/Sculta.Server.csproj" />
+    <Project Path="src/Sculta.Wasm/Sculta.Wasm.csproj" />
+  </Folder>
+  <Folder Name="/4. Tests/">
+    <Project Path="tests/Sculta.Architecture.Tests/Sculta.Architecture.Tests.csproj" />
+    <Project Path="tests/Sculta.Application.Tests/Sculta.Application.Tests.csproj" />
+    <Project Path="tests/Sculta.IO.Tests/Sculta.IO.Tests.csproj" />
+    <Project Path="tests/Sculta.Language.Tests/Sculta.Language.Tests.csproj" />
+    <Project Path="tests/Sculta.Cli.Tests/Sculta.Cli.Tests.csproj" />
+    <Project Path="tests/Sculta.Mcp.Tests/Sculta.Mcp.Tests.csproj" />
+    <Project Path="tests/Sculta.Server.Tests/Sculta.Server.Tests.csproj" />
+    <Project Path="tests/Sculta.Wasm.Tests/Sculta.Wasm.Tests.csproj" />
+    <Project Path="tests/Sculta.Fuzz.Tests/Sculta.Fuzz.Tests.csproj" />
+    <Project Path="tests/Sculta.Kernel.Tests/Sculta.Kernel.Tests.csproj" />
+    <Project Path="tests/Sculta.Primitives.Tests/Sculta.Primitives.Tests.csproj" />
+    <Project Path="tests/Sculta.Addons.Print.Tests/Sculta.Addons.Print.Tests.csproj" />
+    <Project Path="tests/Sculta.Cad.Tests/Sculta.Cad.Tests.csproj" />
+    <Project Path="tests/Sculta.Sheet.Tests/Sculta.Sheet.Tests.csproj" />
+    <Project Path="tests/Sculta.Fem.Tests/Sculta.Fem.Tests.csproj" />
+    <Project Path="tests/Sculta.Parity.Tests/Sculta.Parity.Tests.csproj" />
+  </Folder>
+  <Folder Name="/5. Benchmarks/">
+    <Project Path="benchmarks/Sculta.Benchmarks/Sculta.Benchmarks.csproj" />
+  </Folder>
+  <Folder Name="/6. Addons/">
+    <Project Path="src/Sculta.Addons.Print/Sculta.Addons.Print.csproj" />
+    <Project Path="src/Sculta.Cad/Sculta.Cad.csproj" />
+    <Project Path="src/Sculta.Sheet/Sculta.Sheet.csproj" />
+    <Project Path="src/Sculta.Fem/Sculta.Fem.csproj" />
+  </Folder>
+</Solution>

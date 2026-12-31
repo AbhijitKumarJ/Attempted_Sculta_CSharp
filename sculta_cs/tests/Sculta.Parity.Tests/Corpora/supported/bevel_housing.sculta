@@ -1,0 +1,5 @@
+housing = box(2.4, 1.8, 1.2)
+  | bevel(vertical, 0.18, segs=3)
+  | inset(top, 0.15)
+  | extrude(top, -0.8)
+  | cut(cyl(0.25, 3.0, segs=24) | rot(90, 0, 0))

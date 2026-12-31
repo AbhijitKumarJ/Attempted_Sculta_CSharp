@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsTestProject>true</IsTestProject>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Sculta.Primitives\Sculta.Primitives.csproj" />
+    <ProjectReference Include="..\..\src\Sculta.Kernel\Sculta.Kernel.csproj" />
+    <ProjectReference Include="..\..\src\Sculta.IO\Sculta.IO.csproj" />
+    <ProjectReference Include="..\..\src\Sculta.Application\Sculta.Application.csproj" />
+    <ProjectReference Include="..\..\src\Sculta.Language\Sculta.Language.csproj" />
+    <ProjectReference Include="..\..\src\Sculta.Cli\Sculta.Cli.csproj" />
+    <ProjectReference Include="..\..\src\Sculta.Mcp\Sculta.Mcp.csproj" />
+    <ProjectReference Include="..\..\src\Sculta.Server\Sculta.Server.csproj" />
+    <ProjectReference Include="..\..\src\Sculta.Wasm\Sculta.Wasm.csproj" />
+    <ProjectReference Include="..\..\src\Sculta.Addons.Print\Sculta.Addons.Print.csproj" />
+    <ProjectReference Include="..\..\src\Sculta.Cad\Sculta.Cad.csproj" />
+    <ProjectReference Include="..\..\src\Sculta.Sheet\Sculta.Sheet.csproj" />
+    <ProjectReference Include="..\..\src\Sculta.Fem\Sculta.Fem.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,12 @@
+<Project>
+  <!-- Imported after project files, so IsTestProject is known. Test assemblies use
+       reflection and xUnit naming conventions; AOT/trim analyzers do not apply. -->
+  <PropertyGroup Condition="'$(IsTestProject)' == 'true'">
+    <IsPackable>false</IsPackable>
+    <IsAotCompatible>false</IsAotCompatible>
+    <IsTrimmable>false</IsTrimmable>
+    <EnableAotAnalyzer>false</EnableAotAnalyzer>
+    <EnableTrimAnalyzer>false</EnableTrimAnalyzer>
+    <NoWarn>$(NoWarn);CA1707;CA1819;IL2026;IL2070;IL2075</NoWarn>
+  </PropertyGroup>
+</Project>

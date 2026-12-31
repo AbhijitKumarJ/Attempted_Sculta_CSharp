@@ -1,0 +1,46 @@
+units("mm")
+
+# Parametric Modern Hardwood Dining Table (Z-up, millimeters)
+table_len = 1600      # [1000..2400, step=50] mm: Tabletop length (X)
+table_wid = 850       # [600..1200, step=25] mm: Tabletop width (Y)
+table_h = 750         # [680..780, step=10] mm: Total finished height (Z)
+top_t = 40            # [25..60, step=5] mm: Tabletop slab thickness
+leg_w = 60            # [45..90, step=5] mm: Square leg width
+foot_h = 18           # [10..30, step=2] mm: Brass leveling glide height
+apron_h = 100         # [70..140, step=5] mm: Recessed apron rail height
+apron_t = 26          # [18..40, step=2] mm: Apron rail thickness
+overhang_x = 110      # [60..220, step=10] mm: End overhang past legs
+overhang_y = 85       # [50..160, step=5] mm: Side overhang past legs
+
+lx = table_len / 2 - overhang_x - leg_w / 2
+ly = table_wid / 2 - overhang_y - leg_w / 2
+leg_h = table_h - top_t - foot_h
+apron_z0 = table_h - top_t - apron_h
+apron_len_x = 2 * lx - leg_w
+apron_len_y = 2 * ly - leg_w
+
+def make_leg(x, y) = box(leg_w, leg_w, leg_h, z0=foot_h, at=(x, y, 0)) | bevel(vertical, 6, segs=2) | mat("oak_apron", color=(0.56, 0.40, 0.24), metallic=0.0, roughness=0.52)
+def make_foot(x, y) = cyl(26, foot_h, segs=32, z0=0, at=(x, y, 0)) | mat("brushed_brass", color=(0.82, 0.66, 0.28), metallic=0.90, roughness=0.26)
+
+# Tabletop slab with softly rounded vertical corners
+top = box(table_len, table_wid, top_t, z0=table_h - top_t)
+  | bevel(vertical, 25, segs=3)
+  | mat("walnut", color=(0.36, 0.22, 0.13), metallic=0.0, roughness=0.42)
+
+# Four beveled hardwood legs
+leg_fl = make_leg(-lx, -ly)
+leg_fr = make_leg(lx, -ly)
+leg_bl = make_leg(-lx, ly)
+leg_br = make_leg(lx, ly)
+
+# Four brushed brass leveling feet resting on z = 0
+foot_fl = make_foot(-lx, -ly)
+foot_fr = make_foot(lx, -ly)
+foot_bl = make_foot(-lx, ly)
+foot_br = make_foot(lx, ly)
+
+# Recessed apron rails flush between the legs (zero overlap)
+apron_front = box(apron_len_x, apron_t, apron_h, z0=apron_z0, at=(0, -ly, 0)) | mat("oak_apron", color=(0.56, 0.40, 0.24), metallic=0.0, roughness=0.52)
+apron_back = box(apron_len_x, apron_t, apron_h, z0=apron_z0, at=(0, ly, 0)) | mat("oak_apron", color=(0.56, 0.40, 0.24), metallic=0.0, roughness=0.52)
+apron_left = box(apron_t, apron_len_y, apron_h, z0=apron_z0, at=(-lx, 0, 0)) | mat("oak_apron", color=(0.56, 0.40, 0.24), metallic=0.0, roughness=0.52)
+apron_right = box(apron_t, apron_len_y, apron_h, z0=apron_z0, at=(lx, 0, 0)) | mat("oak_apron", color=(0.56, 0.40, 0.24), metallic=0.0, roughness=0.52)

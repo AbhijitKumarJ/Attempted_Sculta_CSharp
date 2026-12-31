@@ -1,0 +1,138 @@
+Sculta NativeAOT Publish & Parametric Dining Table Build Instructions
+===================================================================
+
+Repository : sculta_cs (commit fdd5f0c, master)
+Publish dir: Apply/publish
+Output dir : Apply/one
+Target RID : linux-x64 (stripped NativeAOT, InvariantGlobalization, Size opt)
+
+
+1. Publish All 5 NativeAOT Executables
+--------------------------------------
+Run from sculta_cs:
+
+  dotnet publish src/Sculta.Cli/Sculta.Cli.csproj -c Release -r linux-x64 -o Apply/publish
+  dotnet publish src/Sculta.Mcp/Sculta.Mcp.csproj -c Release -r linux-x64 -o Apply/publish
+  dotnet publish src/Sculta.Server/Sculta.Server.csproj -c Release -r linux-x64 -o Apply/publish
+  dotnet publish src/Sculta.Addons.Print/Sculta.Addons.Print.csproj -c Release -r linux-x64 -o Apply/publish
+  dotnet publish src/Sculta.Cad/Sculta.Cad.csproj -c Release -r linux-x64 -o Apply/publish
+
+Published binaries in Apply/publish:
+  - sculta         5.8M   (version: sculta 0.4.7)
+  - sculta-mcp     4.8M   (stdio JSON-RPC 2.0 MCP server)
+  - sculta-server  12M    (ASP.NET Core 10 HTTP API)
+  - sculta-print   4.1M   (version: sculta-print 0.4.7)
+  - sculta-cad     5.7M   (version: sculta-cad 0.1.0)
+
+(Companion *.dbg, *.pdb, *.xml, and sculta-server.staticwebassets.endpoints.json
+files are emitted alongside the executables in the publish directory.)
+
+Smoke checks run:
+  Apply/publish/sculta version
+  Apply/publish/sculta-print --version
+  Apply/publish/sculta-cad --version
+
+
+2. Parametric Table Model (table.sculta)
+----------------------------------------
+Source file: Apply/one/table.sculta
+Units      : millimeters (Z-up)
+Finished   : 1600 x 850 x 750 mm (resting on z = 0)
+
+Editable top-level parameters:
+  table_len  = 1600   # [1000..2400, step=50] mm: Tabletop length (X)
+  table_wid  = 850    # [600..1200, step=25]  mm: Tabletop width (Y)
+  table_h    = 750    # [680..780, step=10]   mm: Total finished height (Z)
+  top_t      = 40     # [25..60, step=5]      mm: Tabletop slab thickness
+  leg_w      = 60     # [45..90, step=5]      mm: Square leg width
+  foot_h     = 18     # [10..30, step=2]      mm: Brass leveling glide height
+  apron_h    = 100    # [70..140, step=5]     mm: Recessed apron rail height
+  apron_t    = 26     # [18..40, step=2]      mm: Apron rail thickness
+  overhang_x = 110    # [60..220, step=10]    mm: End overhang past legs
+  overhang_y = 85     # [50..160, step=5]     mm: Side overhang past legs
+
+Materials (inline `| mat(...)`):
+  - walnut        color=(0.36, 0.22, 0.13) metallic=0.00 roughness=0.42  (top)
+  - oak_apron     color=(0.56, 0.40, 0.24) metallic=0.00 roughness=0.52  (legs, aprons)
+  - brushed_brass color=(0.82, 0.66, 0.28) metallic=0.90 roughness=0.26  (feet)
+
+Parts (13 watertight parts, zero overlaps, zero lint warnings):
+  apron_back   V=8  F=6  WT=ok NM=0 B=0 g=0  vol=3276000.0000   size=(1260, 26, 100)
+  apron_front  V=8  F=6  WT=ok NM=0 B=0 g=0  vol=3276000.0000   size=(1260, 26, 100)
+  apron_left   V=8  F=6  WT=ok NM=0 B=0 g=0  vol=1456000.0000   size=(26, 560, 100)
+  apron_right  V=8  F=6  WT=ok NM=0 B=0 g=0  vol=1456000.0000   size=(26, 560, 100)
+  foot_bl      V=64 F=34 WT=ok NM=0 B=0 g=0  vol=37981.7446     size=(52, 52, 18)   z=[0..18]
+  foot_br      V=64 F=34 WT=ok NM=0 B=0 g=0  vol=37981.7446     size=(52, 52, 18)   z=[0..18]
+  foot_fl      V=64 F=34 WT=ok NM=0 B=0 g=0  vol=37981.7446     size=(52, 52, 18)   z=[0..18]
+  foot_fr      V=64 F=34 WT=ok NM=0 B=0 g=0  vol=37981.7446     size=(52, 52, 18)   z=[0..18]
+  leg_bl       V=24 F=14 WT=ok NM=0 B=0 g=0  vol=2462013.7765   size=(60, 60, 692)  z=[18..710]
+  leg_br       V=24 F=14 WT=ok NM=0 B=0 g=0  vol=2462013.7765   size=(60, 60, 692)  z=[18..710]
+  leg_fl       V=24 F=14 WT=ok NM=0 B=0 g=0  vol=2462013.7765   size=(60, 60, 692)  z=[18..710]
+  leg_fr       V=24 F=14 WT=ok NM=0 B=0 g=0  vol=2462013.7765   size=(60, 60, 692)  z=[18..710]
+  top          V=32 F=18 WT=ok NM=0 B=0 g=0  vol=54375000.0000  size=(1600, 850, 40) z=[710..750]
+
+
+3. Commands Used to Generate Table Outputs
+------------------------------------------
+Each export format must be passed in its own `sculta eval --out ...` command
+(see Notes below).
+
+# Verify, lint, and generate 3MF + quad preview PNG + SVG blueprint:
+Apply/publish/sculta eval --strict --no-nudges --critique --scene \
+  --out Apply/one/table.3mf \
+  --render Apply/one/table_preview.png \
+  --view quad --size 768 \
+  --draw Apply/one/table_blueprint.svg \
+  Apply/one/table.sculta
+
+# Isometric render (768 px):
+Apply/publish/sculta eval --strict --no-nudges --scene \
+  --render Apply/one/table_iso.png \
+  --view iso --size 768 \
+  Apply/one/table.sculta
+
+# GLB export:
+Apply/publish/sculta eval --strict --no-nudges --scene \
+  --out Apply/one/table.glb \
+  Apply/one/table.sculta
+
+# STEP export:
+Apply/publish/sculta eval --strict --no-nudges --scene \
+  --out Apply/one/table.step \
+  Apply/one/table.sculta
+
+# Standalone verification + critique (no file output):
+Apply/publish/sculta eval --strict --no-nudges --critique --scene \
+  Apply/one/table.sculta
+
+# Optional STEP header inspection:
+Apply/publish/sculta-cad inspect-step \
+  Apply/one/table.step
+# -> STEP AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }  unit=mm  entities=1163  solids=0  assembly_links=0  colors=0
+
+
+4. Generated Files in Apply/one
+----------------------------------------------------------
+  - table.sculta          2.5K   Parametric Sculta-Pipe source script
+  - table.glb             16K    Multi-part PBR glTF binary (meter-scaled)
+  - table.step            52K    AP214 STEP export (faceted B-Rep fallback)
+  - table.3mf             64K    Multi-part 3MF export (millimeters)
+  - table_preview.png     31K    768 px quad-view software render
+  - table_iso.png         27K    768 px isometric software render
+  - table_blueprint.svg   106K   Third-angle orthographic + iso blueprint
+  - instructions.txt             This file
+
+
+5. Notes & Quirks Observed
+--------------------------
+- Multiple `--out` flags in one `sculta eval` invocation only write the last
+  `--out` path. Run one `sculta eval --out ...` per export format (.3mf, .glb,
+  .step) so none are skipped.
+- User-defined `def` macros are called as functions (e.g., `make_leg(-lx, -ly)`),
+  not as pipeline operators (`| walnut()` fails as an unknown pipeline op).
+- `table.step` carries `FILE_DESCRIPTION(('Sculta faceted B-Rep'),'2;1')`:
+  the beveled tabletop and legs dropped analytic surface tags, triggering
+  `StepExporter`'s automatic faceted B-Rep fallback (`sculta-cad inspect-step`
+  therefore reports `solids=0`, counting analytic `MANIFOLD_SOLID_BREP` solids).
+- All 13 parts pass `--strict --no-nudges --critique` with exit code 0,
+  `WT=ok NM=0 B=0 g=0`, and zero lint warnings (~1.7-4.7 ms eval time).

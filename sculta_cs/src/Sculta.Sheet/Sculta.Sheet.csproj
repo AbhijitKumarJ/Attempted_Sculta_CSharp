@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>sculta-sheet</AssemblyName>
+    <RootNamespace>Sculta.Sheet</RootNamespace>
+    <Version>0.6.0</Version>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <PublishAot>true</PublishAot>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <OptimizationPreference>Size</OptimizationPreference>
+    <StripSymbols>true</StripSymbols>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Sculta.Primitives\Sculta.Primitives.csproj" />
+    <ProjectReference Include="..\Sculta.Kernel\Sculta.Kernel.csproj" />
+    <ProjectReference Include="..\Sculta.IO\Sculta.IO.csproj" />
+    <ProjectReference Include="..\Sculta.Application\Sculta.Application.csproj" />
+    <ProjectReference Include="..\Sculta.Language\Sculta.Language.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Sculta.Sheet.Tests" />
+  </ItemGroup>
+</Project>

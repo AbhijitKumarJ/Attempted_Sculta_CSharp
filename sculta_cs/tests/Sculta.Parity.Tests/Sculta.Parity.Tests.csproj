@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsTestProject>true</IsTestProject>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Sculta.Primitives\Sculta.Primitives.csproj" />
+    <ProjectReference Include="..\..\src\Sculta.Kernel\Sculta.Kernel.csproj" />
+    <ProjectReference Include="..\..\src\Sculta.IO\Sculta.IO.csproj" />
+    <ProjectReference Include="..\..\src\Sculta.Application\Sculta.Application.csproj" />
+    <ProjectReference Include="..\..\src\Sculta.Language\Sculta.Language.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Corpora\golden\canonical-metrics.json" LogicalName="Sculta.Parity.Golden.CanonicalMetrics.json" />
+    <EmbeddedResource Include="Corpora\golden\upstream-csg-targets.json" LogicalName="Sculta.Parity.Golden.UpstreamCsgTargets.json" />
+    <EmbeddedResource Include="Corpora\pending.json" LogicalName="Sculta.Parity.Golden.Pending.json" />
+    <None Include="Corpora\**\*.sculta" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
